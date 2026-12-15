@@ -74,3 +74,4 @@
 - Interior de 100 páginas con fuentes incrustadas y portada completa (rosa, lomo de 0.2252 in, 17.475 x 11.25 in). Añadí el libro `agenda_es` a `kdp_cover.py`; la portada del libro de presupuesto no cambió.
 - Guía `products/kdp-agenda-es-2027/KDP-UPLOAD.md` en español, con subtítulo corto, 7 keywords, precio USD 10.99 (≈USD 4.40 por venta) y la métrica de la prueba.
 - STATUS.md puesto al día (ya figura lo publicado en Etsy, Redbubble y el sitio).
+- Integré un commit remoto que añade el pack de ahorro (#9) publicado en Etsy (4640620124) a la sección Shop del sitio. Regenerar desde site.py no produjo cambios. La prueba de I1 ya está en marcha.

@@ -25,13 +25,12 @@
 | 6 | KDP: 2027 Budget Planner (presupuesto y gastos), paperback 8.5x11, 100 pág. | EN REVISIÓN (republicado 15-dic) | Amazon KDP |
 | 7 | 12 diseños POD boho + 6 variantes para ropa oscura | PUBLICADO (18 diseños, MusaFiore) | Redbubble |
 | 8 | Sitio musafiore.com (17 páginas: calendarios, feriados, 3 calculadoras, sección Shop) | PUBLICADO | GitHub Pages |
-| 9 | 2027 Savings Challenge Pack (12 pág., 2 colores). Idea I1 EN PRUEBA | LISTO para subir (antes de Navidad) | Etsy |
+| 9 | 2027 Savings Challenge Pack (12 pág., 2 colores). Idea I1 EN PRUEBA | PUBLICADO (Etsy 4640620124, en el Shop de musafiore.com) | Etsy |
 | 10 | KDP: Agenda 2027 en español, paperback 8.5x11, 100 pág. Idea I2 EN PRUEBA | LISTO para subir | Amazon KDP (.com/.mx/.es) |
 
 ## ⏸ PENDIENTE DEL USUARIO
-1. Subir el pack de ahorro (#9) a Etsy siguiendo `products/savings-2027/LISTING.md` (≈10 min) y enviarme el enlace.
-2. Subir la agenda en español (#10) a KDP siguiendo `products/kdp-agenda-es-2027/KDP-UPLOAD.md` (≈15 min).
-3. Cuando KDP apruebe los libros #5, #6 y #10: enviarme los enlaces de Amazon para ponerlos en musafiore.com.
+1. Subir la agenda en español (#10) a KDP siguiendo `products/kdp-agenda-es-2027/KDP-UPLOAD.md` (≈15 min).
+2. Cuando KDP apruebe los libros #5, #6 y #10: enviarme los enlaces de Amazon para ponerlos en musafiore.com.
 
 ## Plan de diversificación (acordado 2026-11-18: no depender solo de Etsy)
 - Etsy: tope de 6 productos (4 hechos + máx. 2 más). Luego solo se mejora lo que venda.
@@ -43,6 +42,6 @@
 
 ## Próximos pasos del agente
 - Más sets de wall art en otros nichos (cocina, guardería, baño).
-- Cuando haya enlaces de Amazon/Etsy: rellenar el diccionario SHOP de `tools/site.py` (y añadir el pack de ahorro y la agenda a SHOP_GRID) y regenerar el sitio.
+- Cuando haya enlaces de Amazon/Etsy: rellenar el diccionario SHOP de `tools/site.py` (y añadir la agenda a SHOP_GRID) y regenerar el sitio.
 - Ideas nuevas del backlog: ver `IDEAS.md` (siguiente: I3 stickers digitales o I4 kit de Pinterest).
 - Más páginas SEO (plantillas gratuitas, calendario 2028 en 2027).
