@@ -128,3 +128,9 @@
 - `tools/habits_free.py` genera, con el motor del planner y de la agenda, 2 PDF de 12 páginas: `2027-habit-tracker.pdf` en inglés y `registro-de-habitos-2027.pdf` en español, ambos con fuentes incrustadas.
 - 2 páginas nuevas enlazadas por hreflang: `habit-tracker-2027` (con promo del planner) y `registro-de-habitos-2027` (con promo de la agenda en español). Enlazadas desde el índice y desde los meses en español. El sitio pasa a 36 páginas.
 - Playwright: 0 errores, sin desbordamiento y todos los enlaces y PDF internos responden 200.
+
+## Ciclo 23 — 2026-12-15 14:30 UTC
+- Sin acciones del usuario. Otro imán de tráfico autónomo: hoja de presupuesto mensual gratis, sin fecha, con 3 páginas (presupuesto, registro de gastos y revisión del mes).
+- `tools/budget_free.py` toma esas páginas del libro de presupuesto (BudgetBook) y las recorta con pypdf. En español combina BudgetBook con Agenda y agrega unas 35 traducciones.
+- 2 páginas nuevas enlazadas por hreflang: `monthly-budget-worksheet` (promo de la planilla de presupuesto en Etsy) y `presupuesto-mensual-para-imprimir` (promo de la agenda). Enlazadas desde el índice y desde los meses en español. El sitio pasa a 38 páginas.
+- Playwright: 0 errores y todos los enlaces y PDF responden 200. Fuentes incrustadas en los PDF.

@@ -103,7 +103,8 @@ def shop_section():
 ALT = {"printable-calendar-2027": "calendario-2027-para-imprimir",
        "52-week-money-challenge": "reto-52-semanas",
        "100-envelope-challenge": "reto-100-sobres",
-       "habit-tracker-2027": "registro-de-habitos-2027"}
+       "habit-tracker-2027": "registro-de-habitos-2027",
+       "monthly-budget-worksheet": "presupuesto-mensual-para-imprimir"}
 ALT.update({v: k for k, v in list(ALT.items())})
 
 
@@ -158,6 +159,7 @@ PAGES.append(page("index", "Free 2027 Calendar & Budget Tools | " + SITE,
 <a class="card" href="52-week-money-challenge.html"><h3>🗓️ 52 Week Money Challenge</h3><p>Interactive 2027 tracker: tick off each week and watch your total grow.</p></a>
 <a class="card" href="100-envelope-challenge.html"><h3>✉️ 100 Envelope Challenge</h3><p>Tap an envelope when you fill it. Save $5,050 in 100 steps.</p></a>
 <a class="card" href="habit-tracker-2027.html"><h3>✅ 2027 Habit Tracker</h3><p>Free printable PDF: 12 months, 15 habits a day.</p></a>
+<a class="card" href="monthly-budget-worksheet.html"><h3>🧾 Monthly Budget Worksheet</h3><p>Free 3-page printable: budget, expense tracker, review.</p></a>
 </div>""" + shop_section() + promo("planner")))
 
 PAGES.append(page("printable-calendar-2027", "Free Printable 2027 Calendar (PDF) – Monthly & Yearly | " + SITE,
@@ -477,6 +479,25 @@ PAGES.append(page("registro-de-habitos-2027", "Registro de hábitos 2027 para im
 <h2>Cómo usar un registro de hábitos</h2><ul><li>Escribe un hábito por fila: tomar agua, caminar 20 minutos, leer 10 páginas, día sin gastos…</li><li>Colorea el cuadro de cada día que lo cumplas. ¡No rompas la cadena!</li><li>Al final del mes, anota tu ánimo y tus logros, y decide qué hábitos mantener.</li><li>Empieza con 3 a 5 hábitos: es más fácil sostenerlos.</li></ul>
 <p>Más herramientas gratis: <a href="calendario-2027-para-imprimir.html">calendario 2027</a> · <a href="reto-52-semanas.html">reto de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a></p>""" + promo_es(), lang="es"))
 
+PAGES.append(page("monthly-budget-worksheet", "Free Printable Monthly Budget Worksheet (PDF) | " + SITE,
+    "Free printable monthly budget worksheet: budget vs actual for 19 categories, expense tracker and monthly review with no-spend days. Undated PDF, reuse every month.",
+    """<h1>Free Printable Monthly Budget Worksheet</h1><p class="lead">A simple 3-page budget worksheet you can print every month: plan it, track it, review it.</p>
+<div class="card"><h3 style="margin-top:0">Download (PDF, 3 pages, undated, US Letter; prints on A4)</h3>
+<a class="btn" href="downloads/monthly-budget-worksheet.pdf" download>Download the budget worksheet</a>
+<p style="font-size:14px;color:var(--muted)">Free for personal use. Print as many copies as you need.</p></div>
+<h2>What's inside</h2><ul><li><strong>Monthly budget:</strong> income, summary and budget vs actual for 19 expense categories.</li><li><strong>Expense tracker:</strong> log every purchase with date, category and payment method.</li><li><strong>Monthly review:</strong> wins, where you overspent, spending by week and a no-spend day challenge.</li></ul>
+<h2>How to fill it in</h2><ol><li>Write your expected take-home income. Not sure how to split it? Try the free <a href="budget-calculator.html">50/30/20 budget calculator</a>.</li><li>Give every category a budget before the month starts.</li><li>Log expenses as you go, then fill in the Actual column at month end.</li><li>Use the review page to decide what to change next month.</li></ol>""" + promo("budget")))
+
+PAGES.append(page("presupuesto-mensual-para-imprimir", "Plantilla de presupuesto mensual para imprimir gratis (PDF) | " + SITE,
+    "Plantilla de presupuesto mensual gratis para imprimir: presupuesto vs. real en 19 categorías, registro de gastos y revisión del mes con días sin gastos. PDF sin fecha.",
+    """<h1>Presupuesto mensual para imprimir</h1><p class="lead">Una plantilla de presupuesto de 3 páginas para imprimir cada mes: planifica, registra y revisa.</p>
+<div class="card"><h3 style="margin-top:0">Descarga gratis (PDF, 3 páginas, sin fecha, tamaño carta; sirve en A4)</h3>
+<a class="btn" href="downloads/presupuesto-mensual-para-imprimir.pdf" download>Descargar la plantilla de presupuesto</a>
+<p style="font-size:14px;color:var(--muted)">Gratis para uso personal. Imprime todas las copias que necesites.</p></div>
+<h2>Qué incluye</h2><ul><li><strong>Presupuesto mensual:</strong> ingresos, resumen y presupuesto vs. real en 19 categorías de gasto.</li><li><strong>Registro de gastos:</strong> anota cada compra con fecha, categoría y forma de pago.</li><li><strong>Revisión del mes:</strong> logros, dónde gastaste de más, gasto por semana y reto de días sin gastos.</li></ul>
+<h2>Cómo completarla</h2><ol><li>Anota tus ingresos del mes.</li><li>Asigna un presupuesto a cada categoría antes de que empiece el mes.</li><li>Registra tus gastos día a día y completa la columna "Real" a fin de mes.</li><li>En la revisión, decide qué vas a cambiar el próximo mes.</li></ol>
+<p>Más herramientas gratis: <a href="reto-52-semanas.html">reto de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a> · <a href="registro-de-habitos-2027.html">registro de hábitos 2027</a></p>""" + promo_es(), lang="es"))
+
 # ---------- Spanish monthly pages (SEO: "calendario <mes> 2027") ----------
 MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre",
          "Octubre", "Noviembre", "Diciembre"]
@@ -532,7 +553,7 @@ def mes_page(m):
 <p style="font-size:14px;color:var(--muted)">{name} 2027 tiene {_cal.monthrange(Y, m)[1]} días y empieza un {first}. El PDF tiene la semana de lunes a domingo y cuadros grandes para escribir.</p>
 {fer_html}<h2>Otros meses</h2>{nav}
 <p><a href="calendario-{prev_m.lower()}-2027.html">← {prev_m} 2027</a> · <a href="calendario-{next_m.lower()}-2027.html">{next_m} 2027 →</a></p>
-<p>Herramientas gratis: <a href="reto-52-semanas.html">reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a> · <a href="registro-de-habitos-2027.html">registro de hábitos 2027</a></p>""" + promo_es()
+<p>Herramientas gratis: <a href="reto-52-semanas.html">reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a> · <a href="registro-de-habitos-2027.html">registro de hábitos 2027</a> · <a href="presupuesto-mensual-para-imprimir.html">presupuesto mensual</a></p>""" + promo_es()
     return page(f"calendario-{low}-2027", f"Calendario {low} 2027 para imprimir (PDF) con feriados | {SITE}",
                 f"Calendario de {low} 2027 para imprimir gratis en PDF, semana de lunes a domingo, con feriados de México, España y Chile.",
                 body, lang="es")
