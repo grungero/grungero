@@ -102,7 +102,8 @@ def shop_section():
 # English page <-> Spanish page (hreflang alternates, both directions)
 ALT = {"printable-calendar-2027": "calendario-2027-para-imprimir",
        "52-week-money-challenge": "reto-52-semanas",
-       "100-envelope-challenge": "reto-100-sobres"}
+       "100-envelope-challenge": "reto-100-sobres",
+       "habit-tracker-2027": "registro-de-habitos-2027"}
 ALT.update({v: k for k, v in list(ALT.items())})
 
 
@@ -156,6 +157,7 @@ PAGES.append(page("index", "Free 2027 Calendar & Budget Tools | " + SITE,
 <a class="card" href="savings-goal-calculator.html"><h3>🎯 Savings Goal Calculator</h3><p>How much to save each month to hit your goal.</p></a>
 <a class="card" href="52-week-money-challenge.html"><h3>🗓️ 52 Week Money Challenge</h3><p>Interactive 2027 tracker: tick off each week and watch your total grow.</p></a>
 <a class="card" href="100-envelope-challenge.html"><h3>✉️ 100 Envelope Challenge</h3><p>Tap an envelope when you fill it. Save $5,050 in 100 steps.</p></a>
+<a class="card" href="habit-tracker-2027.html"><h3>✅ 2027 Habit Tracker</h3><p>Free printable PDF: 12 months, 15 habits a day.</p></a>
 </div>""" + shop_section() + promo("planner")))
 
 PAGES.append(page("printable-calendar-2027", "Free Printable 2027 Calendar (PDF) – Monthly & Yearly | " + SITE,
@@ -457,6 +459,24 @@ def month_page(m):
                 body)
 
 
+PAGES.append(page("habit-tracker-2027", "Free Printable Habit Tracker 2027 (PDF, 12 Months) | " + SITE,
+    "Free printable 2027 habit tracker: 12 monthly pages, 15 habits x 31 days, plus mood and monthly wins. Clean minimalist PDF, US Letter (prints on A4).",
+    """<h1>Free Printable Habit Tracker 2027</h1><p class="lead">Track up to 15 habits every day of 2027. One page per month, with the dates already in place and space for your mood and monthly wins.</p>
+<div class="card"><h3 style="margin-top:0">Download (PDF, 12 pages, US Letter; prints on A4)</h3>
+<a class="btn" href="downloads/2027-habit-tracker.pdf" download>Download the 2027 habit tracker</a>
+<p style="font-size:14px;color:var(--muted)">Free for personal use. Weekends are highlighted so you can spot patterns.</p></div>
+<h2>How to use a habit tracker</h2><ul><li>Write one habit per row: drink water, walk 20 minutes, read 10 pages, no-spend day…</li><li>Color in the square for every day you do it. Don't break the chain!</li><li>At the end of the month, note your mood and wins, then choose what to keep for next month.</li><li>Start small: 3 to 5 habits are easier to keep than 15.</li></ul>
+<h2>Habit ideas for 2027</h2><p><strong>Health:</strong> water, steps, stretch, sleep by 11. <strong>Money:</strong> log spending, no-spend day, save $5 (try the <a href="52-week-money-challenge.html">52 week money challenge</a>). <strong>Mind:</strong> read, journal, no phone in bed.</p>""" + promo("planner")))
+
+PAGES.append(page("registro-de-habitos-2027", "Registro de hábitos 2027 para imprimir gratis (PDF) | " + SITE,
+    "Registro de hábitos 2027 gratis para imprimir: 12 páginas mensuales, 15 hábitos por 31 días, con ánimo y logros del mes. PDF tamaño carta (sirve en A4).",
+    """<h1>Registro de hábitos 2027 para imprimir</h1><p class="lead">Lleva el control de hasta 15 hábitos cada día de 2027. Una página por mes, con los días ya numerados y espacio para tu ánimo y tus logros.</p>
+<div class="card"><h3 style="margin-top:0">Descarga gratis (PDF, 12 páginas, tamaño carta; sirve en A4)</h3>
+<a class="btn" href="downloads/registro-de-habitos-2027.pdf" download>Descargar el registro de hábitos 2027</a>
+<p style="font-size:14px;color:var(--muted)">Gratis para uso personal. Los fines de semana están destacados.</p></div>
+<h2>Cómo usar un registro de hábitos</h2><ul><li>Escribe un hábito por fila: tomar agua, caminar 20 minutos, leer 10 páginas, día sin gastos…</li><li>Colorea el cuadro de cada día que lo cumplas. ¡No rompas la cadena!</li><li>Al final del mes, anota tu ánimo y tus logros, y decide qué hábitos mantener.</li><li>Empieza con 3 a 5 hábitos: es más fácil sostenerlos.</li></ul>
+<p>Más herramientas gratis: <a href="calendario-2027-para-imprimir.html">calendario 2027</a> · <a href="reto-52-semanas.html">reto de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a></p>""" + promo_es(), lang="es"))
+
 # ---------- Spanish monthly pages (SEO: "calendario <mes> 2027") ----------
 MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre",
          "Octubre", "Noviembre", "Diciembre"]
@@ -512,7 +532,7 @@ def mes_page(m):
 <p style="font-size:14px;color:var(--muted)">{name} 2027 tiene {_cal.monthrange(Y, m)[1]} días y empieza un {first}. El PDF tiene la semana de lunes a domingo y cuadros grandes para escribir.</p>
 {fer_html}<h2>Otros meses</h2>{nav}
 <p><a href="calendario-{prev_m.lower()}-2027.html">← {prev_m} 2027</a> · <a href="calendario-{next_m.lower()}-2027.html">{next_m} 2027 →</a></p>
-<p>Herramientas gratis: <a href="reto-52-semanas.html">reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a></p>""" + promo_es()
+<p>Herramientas gratis: <a href="reto-52-semanas.html">reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a> · <a href="registro-de-habitos-2027.html">registro de hábitos 2027</a></p>""" + promo_es()
     return page(f"calendario-{low}-2027", f"Calendario {low} 2027 para imprimir (PDF) con feriados | {SITE}",
                 f"Calendario de {low} 2027 para imprimir gratis en PDF, semana de lunes a domingo, con feriados de México, España y Chile.",
                 body, lang="es")

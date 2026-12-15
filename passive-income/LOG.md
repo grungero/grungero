@@ -122,3 +122,9 @@
 - Cada mes en inglés queda enlazado con su par en español (hreflang en ambos sentidos), y la página del calendario completo en español enlaza los 12 meses. El sitio pasa a 34 páginas.
 - En celular (menos de 520px) el nombre del feriado se oculta dentro de la celda (queda el sombreado y la lista abajo), porque los nombres largos se cortaban. Aplica también a las páginas en inglés.
 - Playwright con los 12 meses: 0 errores, sin desbordamiento, todos los PDF y enlaces responden 200.
+
+## Ciclo 22 — 2026-12-15 13:30 UTC
+- Sin acciones del usuario. Paso autónomo de SEO con un imán de tráfico para el planner: registro de hábitos 2027 gratis.
+- `tools/habits_free.py` genera, con el motor del planner y de la agenda, 2 PDF de 12 páginas: `2027-habit-tracker.pdf` en inglés y `registro-de-habitos-2027.pdf` en español, ambos con fuentes incrustadas.
+- 2 páginas nuevas enlazadas por hreflang: `habit-tracker-2027` (con promo del planner) y `registro-de-habitos-2027` (con promo de la agenda en español). Enlazadas desde el índice y desde los meses en español. El sitio pasa a 36 páginas.
+- Playwright: 0 errores, sin desbordamiento y todos los enlaces y PDF internos responden 200.
