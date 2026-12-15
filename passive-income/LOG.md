@@ -107,3 +107,11 @@
 - `promo_es()` muestra el botón de Amazon cuando se llene `SHOP["agenda_es_kdp"]`; mientras tanto, dice "Muy pronto en Amazon". Sitemap: 22 páginas.
 - Probado en Playwright a 390px: 0 errores y sin desbordamiento. Las metas dan $13,780 (base 10) y $137,800 (base 100); la versión inversa empieza en $5,200; el progreso persiste y los PDF responden 200. Números en formato es-MX (coma de miles), coherente entre el texto y el JS.
 - Pinterest: 3 pines en español (tablero "Organización y ahorro 2027") con capturas de las páginas en español. El kit sube a 31 pines, del 16 al 31 de diciembre.
+
+## Ciclo 20 — 2026-12-15 11:30 UTC
+- Sin acciones del usuario: hay 3 subidas pendientes (Pinterest, agenda KDP, stickers). Ciclo corto y autónomo, sin productos nuevos.
+- Sitio vía `site.py`:
+  - og:image (`og.jpg`, tarjeta de marca de 1200x630), og:url, og:site_name y twitter card en las 22 páginas. Sirve para compartir y para los pines enriquecidos de Pinterest.
+  - favicon.svg.
+  - `404.html` con `<base href>` (Pages la sirve en cualquier ruta) y noindex. Enlaza a las herramientas y al Shop.
+- Repetí las pruebas de Playwright de las páginas en inglés y en español: 0 errores.

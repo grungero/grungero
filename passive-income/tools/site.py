@@ -132,6 +132,8 @@ def page(slug, title, desc, body, lang="en"):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alt}
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
+<meta property="og:url" content="{canon}"><meta property="og:site_name" content="{SITE}"><meta property="og:image" content="{BASE}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><a class="logo" href="./">{SITE}</a><nav>{nav}</nav></header>
 <main>{body}</main>
@@ -285,6 +287,20 @@ $('pick').addEventListener('click',()=>{const free=[];for(let i=1;i<=100;i++)if(
 $('msg').textContent=free.length?`Today: envelope #${free[Math.floor(Math.random()*free.length)]}`:'All 100 envelopes are full. Congratulations!'});
 $('reset').addEventListener('click',()=>{if(confirm('Clear all envelopes?')){on=[];save();render()}});render();
 </script>""" + promo("savings")))
+
+
+# 404 (served by GitHub Pages for unknown URLs; not in the sitemap)
+page("404", "Page not found | " + SITE, "This page does not exist.",
+     """<h1>Page not found</h1><p class="lead">That page doesn't exist (or moved). Try one of our free tools:</p>
+<div class="grid"><a class="card" href="printable-calendar-2027.html"><h3>2027 Printable Calendar</h3></a>
+<a class="card" href="52-week-money-challenge.html"><h3>52 Week Money Challenge</h3></a>
+<a class="card" href="budget-calculator.html"><h3>Budget Calculator</h3></a>
+<a class="card" href="calendario-2027-para-imprimir.html"><h3>Calendario 2027 en español</h3></a></div>""" + shop_section())
+_p404 = os.path.join(OUT, "404.html")  # served at any depth: make relative links resolve from the root
+with open(_p404) as _f:
+    _h = _f.read().replace("<head>", f'<head><base href="{BASE}"><meta name="robots" content="noindex">', 1)
+with open(_p404, "w") as _f:
+    _f.write(_h)
 
 
 # ---------- Spanish pages (idea I10) ----------
@@ -443,8 +459,33 @@ for _m in range(1, 13):
     PAGES.append(month_page(_m))
 
 
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#7D9A86"/>'
+           '<path d="M14 50V30a18 18 0 0 1 36 0v20" fill="none" stroke="#FBF8F3" stroke-width="7"/>'
+           '</svg>')
+
+
+def og_image(path):
+    """1200x630 social / rich-pin preview card."""
+    from PIL import Image, ImageDraw, ImageFont
+    fd = "/usr/share/fonts/truetype/crosextra/"
+    im = Image.new("RGB", (1200, 630), "#F6F1EA")
+    d = ImageDraw.Draw(im)
+    for i, c in enumerate(["#A85A3C", "#C9825F", "#E2B8A6", "#F6F1EA"]):  # boho rainbow
+        r = 230 - i * 50
+        d.ellipse([930 - r, 560 - r, 930 + r, 560 + r], fill=c)
+    d.rectangle([0, 560, 1200, 630], fill="#7D9A86")
+    d.text((80, 190), SITE, font=ImageFont.truetype(fd + "Caladea-Bold.ttf", 110), fill="#2F3A33")
+    d.text((84, 330), "Free 2027 calendars, savings challenges", font=ImageFont.truetype(fd + "Carlito-Regular.ttf", 44), fill="#2F3A33")
+    d.text((84, 385), "and money calculators", font=ImageFont.truetype(fd + "Carlito-Regular.ttf", 44), fill="#2F3A33")
+    d.text((84, 575), "musafiore.com", font=ImageFont.truetype(fd + "Caladea-Italic.ttf", 36), fill="#FBF8F3")
+    im.save(path, quality=88)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "favicon.svg"), "w") as f:
+        f.write(FAVICON)
+    og_image(os.path.join(OUT, "og.jpg"))
     with open(os.path.join(OUT, "style.css"), "w") as f:
         f.write(CSS)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
