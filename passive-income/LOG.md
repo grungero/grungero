@@ -80,3 +80,9 @@
 - Idea I3: stickers digitales boho para GoodNotes. `tools/stickers.py` genera 73 stickers PNG transparentes con borde blanco tipo troquel, reutilizando las formas de `wallart.py`: 24 formas boho, 20 etiquetas funcionales, 7 días, 12 meses, 3 checklists, 3 notas y 4 cintas washi.
 - Libro de stickers en PDF de 4 páginas (cada grupo se escala para ocupar una página), ZIP con los PNG, imagen principal de 2000x1600 y 2 imágenes de detalle. `products/stickers-boho/LISTING.md` lleva precio USD 3.49, 13 tags y la métrica (≥2 ventas en 30 días).
 - Bug corregido: el filtro de PIL con tamaño 1 hacía fallar el proceso (las cintas washi no llevan borde).
+
+## Ciclo 17 — 2026-12-15 08:30 UTC
+- Idea I4: Pinterest. `tools/pins.py` genera 26 pines de 1000x1500 a partir de las imágenes de los productos (planner, presupuesto, pack de ahorro, bundle, 2 sets de láminas y herramientas gratis del sitio) y un CSV de carga masiva con título, descripción, keywords, tablero, enlace y fecha programada (2 por día, 16–28 dic).
+- Las imágenes se copian a `docs/pins/` para que Pinterest las descargue desde musafiore.com/pins/. No cambia ninguna página HTML del sitio.
+- Verifiqué el formato del CSV con la ayuda de Pinterest: Title, Media URL y Pinterest board son obligatorios; los tableros se crean solos; máximo 200 por archivo; la carga masiva solo funciona en computador.
+- Guía `products/pinterest/PINTEREST.md` con la métrica (≥300 clics salientes en 60 días).
