@@ -5,16 +5,23 @@ Edit SHOP links below once the stores exist; every page's product box updates on
 """
 import os
 
-BASE = "https://grungero.github.io/grungero/"
-SITE = "Sage & Sun Tools"
+BASE = "https://musafiore.com/"
+SITE = "MusaFiore"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "docs")
 
-# Fill these in when the shops are live (empty = box shows "coming soon" text without link)
+# Live store links. Amazon ones stay empty until the KDP books are on sale; the promo boxes
+# add an Amazon button automatically once they are filled in.
+ETSY = "https://www.etsy.com/listing/"
 SHOP = {
     "planner_kdp": "",      # Amazon link of 2027 Weekly & Monthly Planner (paperback)
     "budget_kdp": "",       # Amazon link of 2027 Budget Planner (paperback)
-    "planner_etsy": "",     # Etsy listing: digital 2027 planner
-    "budget_etsy": "",      # Etsy listing: budget spreadsheet
+    "planner_etsy": ETSY + "4637534746",
+    "budget_etsy": ETSY + "4637536301",
+    "bundle_etsy": ETSY + "4637538123",
+    "abstract_etsy": ETSY + "4637536943",
+    "affirm_etsy": ETSY + "4637536732",
+    "etsy_shop": "https://www.etsy.com/shop/MusaFiore",
+    "redbubble": "https://www.redbubble.com/people/MusaFiore/shop",
 }
 
 CSS = """
@@ -47,20 +54,38 @@ footer{color:var(--muted);font-size:14px;padding:40px 16px}
 
 def promo(kind):
     if kind == "planner":
-        title, text, k1, k2 = ("Want the full 2027 planner?",
-                               "Our 100-page 2027 Weekly & Monthly Planner adds goals, monthly budgets, habit trackers and 53 weekly pages.",
-                               "planner_kdp", "planner_etsy")
+        title = "Want the full 2027 planner?"
+        text = ("The MusaFiore 2027 Planner has 100 pages: yearly goals, 12 monthly calendars, monthly budget pages, "
+                "habit trackers and 53 weekly pages. Print it at home or use it on your tablet with GoodNotes or any "
+                "PDF app. Instant download in 3 colors.")
+        main, label, kdp = SHOP["planner_etsy"], "See the planner on Etsy", SHOP["planner_kdp"]
     else:
-        title, text, k1, k2 = ("Track it all year long",
-                               "The 2027 Budget Planner turns this into a habit: monthly budgets, expense logs, bill tracker, savings and debt payoff pages.",
-                               "budget_kdp", "budget_etsy")
-    links = []
-    if SHOP[k1]:
-        links.append(f'<a class="btn alt" href="{SHOP[k1]}" rel="noopener">Paperback on Amazon</a>')
-    if SHOP[k2]:
-        links.append(f'<a class="btn" href="{SHOP[k2]}" rel="noopener">Digital version</a> ')
-    cta = " ".join(links) if links else "<em>Coming soon on Amazon &amp; Etsy.</em>"
+        title = "Track it all year long"
+        text = ("The MusaFiore 2027 Budget Planner spreadsheet for Excel and Google Sheets turns this into a habit: "
+                "log your spending and it does the math, with budget vs. actual for every category, a yearly "
+                "dashboard, savings goals and a debt payoff tracker.")
+        main, label, kdp = SHOP["budget_etsy"], "See the spreadsheet on Etsy", SHOP["budget_kdp"]
+    cta = (f'<a class="btn" href="{main}" rel="noopener">{label}</a> '
+           f'<a class="btn alt" href="{SHOP["bundle_etsy"]}" rel="noopener">Planner + budget bundle</a>')
+    if kdp:
+        cta += f' <a class="btn alt" href="{kdp}" rel="noopener">Paperback on Amazon</a>'
     return f'<div class="card promo"><h3 style="margin-top:0">{title}</h3><p>{text}</p>{cta}</div>'
+
+
+SHOP_GRID = [
+    ("planner_etsy", "2027 Planner", "100 pages, printable and hyperlinked for GoodNotes. 3 colors."),
+    ("budget_etsy", "2027 Budget Spreadsheet", "Excel and Google Sheets. Dashboard, savings goals and debt payoff tracker."),
+    ("bundle_etsy", "Planner + Budget Bundle", "Both products together for less than buying them separately."),
+    ("abstract_etsy", "Boho Abstract Wall Art", "Set of 6 prints: arches, rainbow, sun and hills. 5 print sizes."),
+    ("affirm_etsy", "Boho Affirmation Prints", "Set of 6 positive quote prints. 5 print sizes."),
+    ("redbubble", "T-shirts, stickers &amp; more", "18 MusaFiore designs on clothing, stickers, mugs and posters at Redbubble."),
+]
+
+
+def shop_section():
+    cards = "".join(f'<a class="card" href="{SHOP[k]}" rel="noopener"><h3>{t}</h3><p>{d}</p></a>' for k, t, d in SHOP_GRID)
+    return ('<h2 id="shop">Shop MusaFiore</h2><p>Our printable and digital products are sold on Etsy. '
+            f'Each one is an instant download.</p><div class="grid">{cards}</div>')
 
 
 def page(slug, title, desc, body):
@@ -70,9 +95,9 @@ def page(slug, title, desc, body):
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><a class="logo" href="./">{SITE}</a><nav><a href="printable-calendar-2027.html">2027 Calendar</a><a href="budget-calculator.html">Budget</a><a href="debt-payoff-calculator.html">Debt</a><a href="savings-goal-calculator.html">Savings</a></nav></header>
+<header><a class="logo" href="./">{SITE}</a><nav><a href="printable-calendar-2027.html">2027 Calendar</a><a href="budget-calculator.html">Budget</a><a href="debt-payoff-calculator.html">Debt</a><a href="savings-goal-calculator.html">Savings</a><a href="./#shop">Shop</a></nav></header>
 <main>{body}</main>
-<footer>© 2026 {SITE} · Free tools for planning your time and money. Calculators are for educational purposes and are not financial advice.</footer>
+<footer>© 2026 {SITE} · Free tools for planning your time and money. Calculators are for educational purposes and are not financial advice.<br>Shop MusaFiore: <a href="{SHOP['etsy_shop']}" rel="noopener">planners &amp; printables on Etsy</a> · <a href="{SHOP['redbubble']}" rel="noopener">t-shirts, stickers &amp; more on Redbubble</a></footer>
 </body></html>"""
     with open(os.path.join(OUT, slug + ".html"), "w") as f:
         f.write(html)
@@ -89,7 +114,7 @@ PAGES.append(page("index", "Free 2027 Calendar & Budget Tools | " + SITE,
 <a class="card" href="budget-calculator.html"><h3>💵 50/30/20 Budget Calculator</h3><p>Split your income into needs, wants and savings.</p></a>
 <a class="card" href="debt-payoff-calculator.html"><h3>📉 Debt Payoff Calculator</h3><p>Snowball vs avalanche: see your debt-free date.</p></a>
 <a class="card" href="savings-goal-calculator.html"><h3>🎯 Savings Goal Calculator</h3><p>How much to save each month to hit your goal.</p></a>
-</div>""" + promo("planner")))
+</div>""" + shop_section() + promo("planner")))
 
 PAGES.append(page("printable-calendar-2027", "Free Printable 2027 Calendar (PDF) – Monthly & Yearly | " + SITE,
     "Download a free printable 2027 calendar PDF: year at a glance plus 12 monthly calendars, Monday start, US Letter. Color or ink-saving black & white.",
