@@ -86,3 +86,13 @@
 - Las imágenes se copian a `docs/pins/` para que Pinterest las descargue desde musafiore.com/pins/. No cambia ninguna página HTML del sitio.
 - Verifiqué el formato del CSV con la ayuda de Pinterest: Title, Media URL y Pinterest board son obligatorios; los tableros se crean solos; máximo 200 por archivo; la carga masiva solo funciona en computador.
 - Guía `products/pinterest/PINTEREST.md` con la métrica (≥300 clics salientes en 60 días).
+
+## Ciclo 18 — 2026-12-15 09:30 UTC
+- Hay 3 entregas esperando al usuario (agenda KDP, stickers, Pinterest), así que esta vez elegí trabajo que no depende de él: tráfico SEO hacia el pack de ahorro, ya publicado, aprovechando el pico de búsquedas de enero.
+- 2 páginas interactivas nuevas en musafiore.com vía `site.py`:
+  - `52-week-money-challenge`: versiones $1, reversa, $5 y $10, con fechas reales de 2027 y casillas que se guardan en el navegador.
+  - `100-envelope-challenge`: cuadrícula de 100 sobres, botón para elegir uno al azar y total ahorrado.
+  - Ambas llevan un bloque nuevo `promo("savings")` que enlaza al pack en Etsy. Enlazadas desde el índice y desde la calculadora de ahorro. Sitemap: 19 páginas.
+- Probado en Playwright a 390px: 0 errores de JS y sin desbordamiento. Totales correctos ($1,378, $13,780, $5,050), la versión reversa empieza en $52 y el progreso persiste al recargar.
+- Kit Pinterest ampliado a 28 pines (2 nuevos para estas páginas), del 16 al 29 de diciembre.
+- IDEAS: nueva I10, versión en español del sitio.

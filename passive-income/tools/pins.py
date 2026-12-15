@@ -181,6 +181,14 @@ def specs(tmp):
         "Try it free", site + "debt-payoff-calculator.html", "money", "Free Debt Payoff Calculator: Snowball vs Avalanche",
         "Free debt payoff calculator from MusaFiore: compare snowball and avalanche, see your debt-free date "
         "and interest saved. No sign-up.", "debt snowball, debt avalanche, debt free")
+    add(L("savings-2027/listing/03-dated.jpg"), "Free tracker", "Free 52 week money challenge tracker",
+        "Track it free", site + "52-week-money-challenge.html", "money", "Free 52 Week Money Challenge Tracker 2027",
+        "Free interactive 52 week money challenge tracker for 2027 with real dates: $1, $5, $10 or reverse. "
+        "Tick off each week and watch your savings grow. No sign-up.", "52 week money challenge, savings tracker, save money 2027")
+    add(L("savings-2027/listing/04-inside.jpg"), "Free tracker", "100 envelope challenge: save $5,050",
+        "Track it free", site + "100-envelope-challenge.html", "money", "Free 100 Envelope Challenge Tracker",
+        "Free interactive 100 envelope challenge tracker: tap each envelope as you fill it and pick a random "
+        "envelope for today. Save $5,050. No sign-up.", "100 envelope challenge, cash stuffing, savings challenge")
     return P
 
 

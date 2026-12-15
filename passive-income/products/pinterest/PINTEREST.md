@@ -1,10 +1,10 @@
 # Pinterest: 26 pines programados (idea I4). Guía de una sola vez
 
-**Qué es:** Pinterest funciona como un buscador. Un pin puede traer visitas gratis durante meses. Este kit programa 26 pines (2 por día, del 16 al 28 de diciembre de 2026) que enlazan a tus 6 fichas de Etsy y a las herramientas gratis de musafiore.com. Los subes una vez y se publican solos.
+**Qué es:** Pinterest funciona como un buscador. Un pin puede traer visitas gratis durante meses. Este kit programa 28 pines (2 por día, del 16 al 29 de diciembre de 2026) que enlazan a tus 6 fichas de Etsy y a las herramientas gratis de musafiore.com. Los subes una vez y se publican solos.
 
 **Archivos:**
 - `pinterest-bulk-upload.csv`: el archivo que subes a Pinterest.
-- `pins/pin-01.jpg` … `pin-26.jpg`: las imágenes (1000x1500). Ya están publicadas en `https://musafiore.com/pins/`, que es desde donde Pinterest las descarga.
+- `pins/pin-01.jpg` … `pin-28.jpg`: las imágenes (1000x1500). Ya están publicadas en `https://musafiore.com/pins/`, que es desde donde Pinterest las descarga.
 
 ## Pasos (≈10 minutos, en computador; la carga masiva no funciona en el celular)
 1. Crea una cuenta **Pinterest Business** gratis en business.pinterest.com, o convierte una cuenta personal en "Business" desde la configuración. Nombre: **MusaFiore**.

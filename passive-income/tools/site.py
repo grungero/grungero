@@ -60,6 +60,14 @@ def promo(kind):
                 "habit trackers and 53 weekly pages. Print it at home or use it on your tablet with GoodNotes or any "
                 "PDF app. Instant download in 3 colors.")
         main, label, kdp = SHOP["planner_etsy"], "See the planner on Etsy", SHOP["planner_kdp"]
+    elif kind == "savings":
+        title = "Want the printable version?"
+        text = ("The MusaFiore 2027 Savings Challenges pack has 12 printable pages: the 52-week challenge dated for "
+                "2027 (plus $5, $10 and reverse versions), the 100 envelope challenge, $1k, $5k and $10k trackers, "
+                "a no-spend calendar and sinking funds. Instant download in 2 colors.")
+        cta = (f'<a class="btn" href="{SHOP["savings_etsy"]}" rel="noopener">See the savings pack on Etsy</a> '
+               f'<a class="btn alt" href="{SHOP["budget_etsy"]}" rel="noopener">Budget spreadsheet</a>')
+        return f'<div class="card promo"><h3 style="margin-top:0">{title}</h3><p>{text}</p>{cta}</div>'
     else:
         title = "Track it all year long"
         text = ("The MusaFiore 2027 Budget Planner spreadsheet for Excel and Google Sheets turns this into a habit: "
@@ -116,6 +124,8 @@ PAGES.append(page("index", "Free 2027 Calendar & Budget Tools | " + SITE,
 <a class="card" href="budget-calculator.html"><h3>💵 50/30/20 Budget Calculator</h3><p>Split your income into needs, wants and savings.</p></a>
 <a class="card" href="debt-payoff-calculator.html"><h3>📉 Debt Payoff Calculator</h3><p>Snowball vs avalanche: see your debt-free date.</p></a>
 <a class="card" href="savings-goal-calculator.html"><h3>🎯 Savings Goal Calculator</h3><p>How much to save each month to hit your goal.</p></a>
+<a class="card" href="52-week-money-challenge.html"><h3>🗓️ 52 Week Money Challenge</h3><p>Interactive 2027 tracker: tick off each week and watch your total grow.</p></a>
+<a class="card" href="100-envelope-challenge.html"><h3>✉️ 100 Envelope Challenge</h3><p>Tap an envelope when you fill it. Save $5,050 in 100 steps.</p></a>
 </div>""" + shop_section() + promo("planner")))
 
 PAGES.append(page("printable-calendar-2027", "Free Printable 2027 Calendar (PDF) – Monthly & Yearly | " + SITE,
@@ -188,7 +198,7 @@ PAGES.append(page("savings-goal-calculator", "Savings Goal Calculator – How Mu
 <div><label for="m">Months to reach it</label><input id="m" type="number" min="1" value="12"></div>
 <div><label for="r">Interest rate (APY %)</label><input id="r" type="number" step="any" value="4"></div></div>
 <p>Save <span id="res" class="result"></span> per month <span id="wk" style="color:var(--muted)"></span></p></div>
-<h2>Tips to reach your savings goal faster</h2><ul><li>Automate a transfer on payday so saving happens first.</li><li>Keep goal money in a separate high-yield savings account.</li><li>Use a sinking fund for each big expense (holidays, car repairs, travel).</li></ul>
+<h2>Tips to reach your savings goal faster</h2><ul><li>Automate a transfer on payday so saving happens first.</li><li>Keep goal money in a separate high-yield savings account.</li><li>Use a sinking fund for each big expense (holidays, car repairs, travel).</li><li>Make it a game: try the free <a href="52-week-money-challenge.html">52 week money challenge</a> or the <a href="100-envelope-challenge.html">100 envelope challenge</a> tracker.</li></ul>
 <script>
 const $=id=>document.getElementById(id),f=v=>v.toLocaleString(undefined,{style:'currency',currency:'USD'});
 function calc(){const g=+$('g').value||0,h=+$('h').value||0,n=Math.max(1,+$('m').value||1),r=(+$('r').value||0)/1200;
@@ -196,6 +206,57 @@ const need=g-h*Math.pow(1+r,n);let p=r>0?need*r/(Math.pow(1+r,n)-1):need/n;p=Mat
 $('res').textContent=f(p);$('wk').textContent=`(about ${f(p*12/52)} per week)`}
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
 </script>""" + promo("budget")))
+
+
+# ---------- savings challenge trackers (SEO: high January demand) ----------
+TRACKER_CSS = """<style>.wk{width:100%;border-collapse:collapse;font-size:15px}.wk th,.wk td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.wk tr.done td{color:var(--muted);text-decoration:line-through}.wk input{width:20px;height:20px;margin:0}
+.env{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.env button{aspect-ratio:1;margin:0;height:auto;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:clamp(11px,2.8vw,15px);font-weight:600;cursor:pointer;padding:0;min-width:0}
+.env button.on{background:var(--acc);border-color:var(--acc);color:#fff}.stats{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 12px}.stats p{margin:0}
+@media print{header,footer,.promo,.noprint{display:none}}</style>"""
+
+PAGES.append(page("52-week-money-challenge", "52 Week Money Challenge 2027 – Free Interactive Tracker | " + SITE,
+    "Free 52 week money challenge tracker for 2027 with real dates. Choose $1, $5, $10 or reverse, tick off each week and see your total. Save up to $13,780.",
+    TRACKER_CSS + """<h1>52 Week Money Challenge 2027</h1><p class="lead">Save a little more every week. In week 1 you save $1, in week 2 $2, and so on: by the end of 2027 you have <strong>$1,378</strong>. Tick each week as you go; your progress is saved in this browser.</p>
+<div class="card noprint"><label for="v">Challenge version</label><select id="v" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)">
+<option value="1">Classic $1 (total $1,378)</option><option value="r">Reverse $1: start big in January (total $1,378)</option><option value="5">$5 version (total $6,890)</option><option value="10">$10 version (total $13,780)</option></select>
+<div class="stats"><p>Saved: <span id="saved" class="result"></span></p><p>Goal: <strong id="goal"></strong></p><p>Weeks done: <strong id="done"></strong>/52</p></div>
+<button class="btn" onclick="window.print()" type="button">Print this tracker</button> <button class="btn alt" id="reset" type="button">Reset</button></div>
+<div class="card"><table class="wk"><thead><tr><th></th><th>Week</th><th>Starts</th><th>Deposit</th><th>Total</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>How the 52 week challenge works</h2><ul><li>Each week you deposit the week number times the base amount ($1, $5 or $10).</li><li>The <strong>reverse</strong> version starts with the biggest deposit, when New Year motivation is high, and gets easier before the holidays.</li><li>Keep the money in a separate high-yield savings account so it also earns interest.</li></ul>
+<script>
+const $=id=>document.getElementById(id),f=v=>v.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0});
+const start=new Date(2027,0,4),K='mf52';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function render(){const v=$('v').value,base=v==='r'?1:+v,done=st[v]||[];let tot=0,saved=0,rows='';
+for(let w=1;w<=52;w++){const amt=(v==='r'?53-w:w)*base;tot+=amt;const d=new Date(start);d.setDate(d.getDate()+7*(w-1));const on=done.includes(w);if(on)saved+=amt;
+rows+=`<tr class="${on?'done':''}"><td><input type="checkbox" data-w="${w}" ${on?'checked':''} aria-label="Week ${w} done"></td><td>${w}</td><td>${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${f(amt)}</td><td>${f(tot)}</td></tr>`}
+$('tb').innerHTML=rows;$('saved').textContent=f(saved);$('goal').textContent=f(tot);$('done').textContent=done.length}
+$('tb').addEventListener('change',e=>{const w=+e.target.dataset.w,v=$('v').value,a=st[v]||[];st[v]=e.target.checked?[...a,w]:a.filter(x=>x!==w);save();render()});
+$('v').addEventListener('change',()=>{try{localStorage.setItem(K+'v',$('v').value)}catch(e){}render()});
+$('reset').addEventListener('click',()=>{if(confirm('Clear all ticks for this version?')){st[$('v').value]=[];save();render()}});
+try{const sv=localStorage.getItem(K+'v');if(sv)$('v').value=sv}catch(e){}render();
+</script>""" + promo("savings")))
+
+PAGES.append(page("100-envelope-challenge", "100 Envelope Challenge – Free Interactive Tracker ($5,050) | " + SITE,
+    "Free 100 envelope challenge tracker: tap each envelope as you fill it, pick a random envelope for today and watch your total grow to $5,050.",
+    TRACKER_CSS + """<h1>100 Envelope Challenge</h1><p class="lead">Number 100 envelopes from $1 to $100. Fill one envelope with its amount every day (or every few days) in any order. When all are full you have saved <strong>$5,050</strong>. Your progress is saved in this browser.</p>
+<div class="card noprint"><div class="stats"><p>Saved: <span id="saved" class="result"></span></p><p>Left: <strong id="left"></strong></p><p>Envelopes: <strong id="cnt"></strong>/100</p></div>
+<button class="btn" id="pick" type="button">Pick a random envelope</button> <button class="btn alt" onclick="window.print()" type="button">Print</button> <button class="btn alt" id="reset" type="button">Reset</button>
+<p id="msg" style="font-weight:600;min-height:1.5em"></p></div>
+<div class="card"><div class="env" id="grid"></div></div>
+<h2>Tips for the 100 envelope challenge</h2><ul><li>Doing one envelope a day takes 100 days. Two a week takes about a year and is gentler on a budget.</li><li>On tight weeks, pick small numbers; on payday, pick big ones.</li><li>Prefer digital? Move the amount to a savings account and just tap the envelope here.</li></ul>
+<script>
+const $=id=>document.getElementById(id),f=v=>v.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0});
+const K='mf100';let on=[];try{on=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(on))}catch(e){}}
+function render(){let h='';for(let i=1;i<=100;i++)h+=`<button type="button" data-n="${i}" class="${on.includes(i)?'on':''}" aria-pressed="${on.includes(i)}">${i}</button>`;
+$('grid').innerHTML=h;const s=on.reduce((a,b)=>a+b,0);$('saved').textContent=f(s);$('left').textContent=f(5050-s);$('cnt').textContent=on.length}
+$('grid').addEventListener('click',e=>{const n=+e.target.dataset.n;if(!n)return;on=on.includes(n)?on.filter(x=>x!==n):[...on,n];save();render()});
+$('pick').addEventListener('click',()=>{const free=[];for(let i=1;i<=100;i++)if(!on.includes(i))free.push(i);
+$('msg').textContent=free.length?`Today: envelope #${free[Math.floor(Math.random()*free.length)]}`:'All 100 envelopes are full. Congratulations!'});
+$('reset').addEventListener('click',()=>{if(confirm('Clear all envelopes?')){on=[];save();render()}});render();
+</script>""" + promo("savings")))
 
 
 # ---------- monthly calendar pages (SEO: "<month> 2027 calendar") ----------

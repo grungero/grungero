@@ -10,7 +10,7 @@
 <div><label for="m">Months to reach it</label><input id="m" type="number" min="1" value="12"></div>
 <div><label for="r">Interest rate (APY %)</label><input id="r" type="number" step="any" value="4"></div></div>
 <p>Save <span id="res" class="result"></span> per month <span id="wk" style="color:var(--muted)"></span></p></div>
-<h2>Tips to reach your savings goal faster</h2><ul><li>Automate a transfer on payday so saving happens first.</li><li>Keep goal money in a separate high-yield savings account.</li><li>Use a sinking fund for each big expense (holidays, car repairs, travel).</li></ul>
+<h2>Tips to reach your savings goal faster</h2><ul><li>Automate a transfer on payday so saving happens first.</li><li>Keep goal money in a separate high-yield savings account.</li><li>Use a sinking fund for each big expense (holidays, car repairs, travel).</li><li>Make it a game: try the free <a href="52-week-money-challenge.html">52 week money challenge</a> or the <a href="100-envelope-challenge.html">100 envelope challenge</a> tracker.</li></ul>
 <script>
 const $=id=>document.getElementById(id),f=v=>v.toLocaleString(undefined,{style:'currency',currency:'USD'});
 function calc(){const g=+$('g').value||0,h=+$('h').value||0,n=Math.max(1,+$('m').value||1),r=(+$('r').value||0)/1200;

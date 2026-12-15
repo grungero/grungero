@@ -24,10 +24,10 @@
 | 5 | KDP: 2027 Weekly & Monthly Planner, paperback 8.5x11, 100 pág. | EN REVISIÓN (republicado 15-dic) | Amazon KDP |
 | 6 | KDP: 2027 Budget Planner (presupuesto y gastos), paperback 8.5x11, 100 pág. | EN REVISIÓN (republicado 15-dic) | Amazon KDP |
 | 7 | 12 diseños POD boho + 6 variantes para ropa oscura | PUBLICADO (18 diseños, MusaFiore) | Redbubble |
-| 8 | Sitio musafiore.com (17 páginas: calendarios, feriados, 3 calculadoras, sección Shop) | PUBLICADO | GitHub Pages |
+| 8 | Sitio musafiore.com (19 páginas: calendarios, feriados, 3 calculadoras, 2 trackers de retos de ahorro, sección Shop) | PUBLICADO | GitHub Pages |
 | 9 | 2027 Savings Challenge Pack (12 pág., 2 colores). Idea I1 EN PRUEBA | PUBLICADO (Etsy 4640620124, en el Shop de musafiore.com) | Etsy |
 | 11 | 73 Boho Digital Planner Stickers (PDF sticker book + 73 PNG). Idea I3 EN PRUEBA | LISTO para subir | Etsy |
-| 12 | Kit Pinterest: 26 pines + CSV de carga masiva programado (16–28 dic). Idea I4 EN PRUEBA | LISTO para subir (imágenes ya en musafiore.com/pins) | Pinterest |
+| 12 | Kit Pinterest: 28 pines + CSV de carga masiva programado (16–29 dic). Idea I4 EN PRUEBA | LISTO para subir (imágenes ya en musafiore.com/pins) | Pinterest |
 | 10 | KDP: Agenda 2027 en español, paperback 8.5x11, 100 pág. Idea I2 EN PRUEBA | LISTO para subir | Amazon KDP (.com/.mx/.es) |
 
 ## ⏸ PENDIENTE DEL USUARIO
