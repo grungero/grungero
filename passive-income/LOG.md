@@ -151,3 +151,4 @@
 - Ciclo 29 (20:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
 - Ciclo 30 (21:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
 - Ciclo 31 (22:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
+- Ciclo 32 (23:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
