@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reto de los 100 sobres: tabla interactiva gratis | MusaFiore</title><meta name="description" content="Reto de ahorro de los 100 sobres: marca cada sobre al llenarlo, elige uno al azar para hoy y mira tu total. Con base 1 ahorras 5,050; con base 10, 50,500."><link rel="canonical" href="https://musafiore.com/reto-100-sobres.html">
+<link rel="alternate" hreflang="es" href="https://musafiore.com/reto-100-sobres.html"><link rel="alternate" hreflang="en" href="https://musafiore.com/100-envelope-challenge.html">
+<meta property="og:title" content="Reto de los 100 sobres: tabla interactiva gratis | MusaFiore"><meta property="og:description" content="Reto de ahorro de los 100 sobres: marca cada sobre al llenarlo, elige uno al azar para hoy y mira tu total. Con base 1 ahorras 5,050; con base 10, 50,500."><meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="./">MusaFiore</a><nav><a href="calendario-2027-para-imprimir.html">Calendario 2027</a><a href="reto-52-semanas.html">Reto 52 semanas</a><a href="reto-100-sobres.html">Reto 100 sobres</a><a href="./">English</a></nav></header>
+<main><style>.wk{width:100%;border-collapse:collapse;font-size:15px}.wk th,.wk td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.wk tr.done td{color:var(--muted);text-decoration:line-through}.wk input{width:20px;height:20px;margin:0}
+.env{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.env button{aspect-ratio:1;margin:0;height:auto;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:clamp(11px,2.8vw,15px);font-weight:600;cursor:pointer;padding:0;min-width:0}
+.env button.on{background:var(--acc);border-color:var(--acc);color:#fff}.stats{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 12px}.stats p{margin:0}
+@media print{header,footer,.promo,.noprint{display:none}}</style><h1>Reto de los 100 sobres</h1><p class="lead">Numera 100 sobres del 1 al 100. Cada día (o cada pocos días) llenas un sobre con su número multiplicado por el monto base, en el orden que quieras. Con base 1 ahorras <strong>$5,050</strong>; con base 10, <strong>$50,500</strong>. Tu avance se guarda en este navegador.</p>
+<div class="card noprint"><label for="b">Monto base</label><select id="b"><option>1</option><option>5</option><option>10</option><option>20</option></select>
+<div class="stats"><p>Ahorrado: <span id="saved" class="result"></span></p><p>Falta: <strong id="left"></strong></p><p>Sobres: <strong id="cnt"></strong>/100</p></div>
+<button class="btn" id="pick" type="button">Elegir un sobre al azar</button> <button class="btn alt" onclick="window.print()" type="button">Imprimir</button> <button class="btn alt" id="reset" type="button">Reiniciar</button>
+<p id="msg" style="font-weight:600;min-height:1.5em"></p></div>
+<div class="card"><div class="env" id="grid"></div></div>
+<h2>Consejos para el reto de los 100 sobres</h2><ul><li>Un sobre al día toma 100 días; dos por semana, cerca de un año.</li><li>Las semanas difíciles, elige números chicos; el día de pago, los grandes.</li><li>¿Prefieres lo digital? Transfiere el monto a tu cuenta de ahorro y marca el sobre aquí.</li></ul>
+<script>
+const $=id=>document.getElementById(id);const f=v=>'$'+Math.round(v).toLocaleString('es-MX');
+const K='mf100es';let on=[];try{on=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+try{const b=localStorage.getItem(K+'b');if(b)$('b').value=b}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(on));localStorage.setItem(K+'b',$('b').value)}catch(e){}}
+function render(){const b=+$('b').value;let h='';for(let i=1;i<=100;i++)h+=`<button type="button" data-n="${i}" class="${on.includes(i)?'on':''}" aria-pressed="${on.includes(i)}">${i}</button>`;
+$('grid').innerHTML=h;const s=on.reduce((a,c)=>a+c,0)*b;$('saved').textContent=f(s);$('left').textContent=f(5050*b-s);$('cnt').textContent=on.length}
+$('grid').addEventListener('click',e=>{const n=+e.target.dataset.n;if(!n)return;on=on.includes(n)?on.filter(x=>x!==n):[...on,n];save();render()});
+$('b').addEventListener('change',()=>{save();render()});
+$('pick').addEventListener('click',()=>{const free=[];for(let i=1;i<=100;i++)if(!on.includes(i))free.push(i);
+if(!free.length){$('msg').textContent='¡Llenaste los 100 sobres! Felicitaciones.';return}const n=free[Math.floor(Math.random()*free.length)];
+$('msg').textContent=`Hoy: sobre n.º ${n} (${f(n*+$('b').value)})`});
+$('reset').addEventListener('click',()=>{if(confirm('¿Borrar todos los sobres?')){on=[];save();render()}});render();
+</script><div class="card promo"><h3 style="margin-top:0">Agenda 2027 en español, impresa</h3><p>La Agenda 2027 de MusaFiore tiene 100 páginas en tamaño carta: metas del año, finanzas, 12 calendarios mensuales, plan y presupuesto de cada mes, registro de hábitos y 53 páginas semanales. Semana de lunes a domingo.</p><p style="font-size:14px;color:var(--muted);margin:0">Muy pronto en Amazon (EE. UU., México y España).</p></div></main>
+<footer>© 2026 MusaFiore · Herramientas gratis para organizar tu tiempo y tu dinero. No es asesoría financiera.<br>Tienda: <a href="https://www.etsy.com/shop/MusaFiore" rel="noopener">MusaFiore en Etsy</a></footer>
+</body></html>

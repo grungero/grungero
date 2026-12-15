@@ -30,7 +30,7 @@ INK, ACC, ACC2, BG = "#2F3A33", "#7D9A86", "#A85A3C", "#F6F1EA"
 W, H = 1000, 1500
 S = SITE.SHOP
 BOARDS = {"plan": "2027 Planners & Organization", "money": "Budget & Saving Money",
-          "art": "Boho Wall Art & Decor"}
+          "art": "Boho Wall Art & Decor", "es": "Organización y ahorro 2027"}
 
 
 def f(name, size):
@@ -82,10 +82,11 @@ def pin(img_path, kicker, headline, cta, out, crop="fit"):
     im.save(out, quality=85, optimize=True)
 
 
-def calendar_image(tmp):
-    pdf = os.path.join(ROOT, "..", "docs", "downloads", "2027-calendar-sage.pdf")
-    subprocess.run(["pdftoppm", "-r", "90", "-png", "-f", "1", "-l", "1", "-singlefile", pdf, tmp + "/cal"], check=True)
-    return tmp + "/cal.png"
+def calendar_image(tmp, name="2027-calendar-sage.pdf", page=1):
+    pdf = os.path.join(ROOT, "..", "docs", "downloads", name)
+    out = f"{tmp}/{name}-{page}"
+    subprocess.run(["pdftoppm", "-r", "90", "-png", "-f", str(page), "-l", str(page), "-singlefile", pdf, out], check=True)
+    return out + ".png"
 
 
 def specs(tmp):
@@ -189,6 +190,19 @@ def specs(tmp):
         "Track it free", site + "100-envelope-challenge.html", "money", "Free 100 Envelope Challenge Tracker",
         "Free interactive 100 envelope challenge tracker: tap each envelope as you fill it and pick a random "
         "envelope for today. Save $5,050. No sign-up.", "100 envelope challenge, cash stuffing, savings challenge")
+    cal_es = calendar_image(tmp, "calendario-2027-verde.pdf", 2)
+    add(cal_es, "Gratis para imprimir", "Calendario 2027 en español (PDF)", "Descargar gratis",
+        site + "calendario-2027-para-imprimir.html", "es", "Calendario 2027 para imprimir gratis en PDF",
+        "Calendario 2027 en español para imprimir gratis: año completo y 12 meses, semana de lunes a domingo, "
+        "en color o en blanco y negro. Tamaño carta o A4.", "calendario 2027, calendario para imprimir, calendario 2027 pdf")
+    add(L("pinterest/src/reto-52.png"), "Reto de ahorro", "Reto de 52 semanas 2027: tabla gratis",
+        "Empieza gratis", site + "reto-52-semanas.html", "es", "Reto de ahorro 52 semanas 2027 (tabla interactiva)",
+        "Reto de ahorro de 52 semanas 2027 con fechas reales: elige el monto, marca cada semana y mira cuánto llevas. "
+        "Gratis, sin registro.", "reto 52 semanas, reto de ahorro, ahorrar dinero 2027")
+    add(L("pinterest/src/reto-100.png"), "Reto de ahorro", "Reto de los 100 sobres: ahorra paso a paso",
+        "Empieza gratis", site + "reto-100-sobres.html", "es", "Reto de los 100 sobres (tabla interactiva gratis)",
+        "Reto de ahorro de los 100 sobres: marca cada sobre al llenarlo y elige uno al azar para hoy. Gratis, sin registro.",
+        "reto 100 sobres, reto de ahorro, ahorro")
     return P
 
 

@@ -15,6 +15,7 @@ ETSY = "https://www.etsy.com/listing/"
 SHOP = {
     "planner_kdp": "",      # Amazon link of 2027 Weekly & Monthly Planner (paperback)
     "budget_kdp": "",       # Amazon link of 2027 Budget Planner (paperback)
+    "agenda_es_kdp": "",    # Amazon link of Agenda 2027 en español (paperback)
     "planner_etsy": ETSY + "4637534746",
     "budget_etsy": ETSY + "4637536301",
     "bundle_etsy": ETSY + "4637538123",
@@ -98,16 +99,43 @@ def shop_section():
             f'Each one is an instant download.</p><div class="grid">{cards}</div>')
 
 
-def page(slug, title, desc, body):
-    canon = BASE + ("" if slug == "index" else slug + ".html")
+# English page <-> Spanish page (hreflang alternates, both directions)
+ALT = {"printable-calendar-2027": "calendario-2027-para-imprimir",
+       "52-week-money-challenge": "reto-52-semanas",
+       "100-envelope-challenge": "reto-100-sobres"}
+ALT.update({v: k for k, v in list(ALT.items())})
+
+
+def _url(slug):
+    return BASE + ("" if slug == "index" else slug + ".html")
+
+
+def page(slug, title, desc, body, lang="en"):
+    canon = _url(slug)
+    alt = ""
+    if slug in ALT:
+        other = "es" if lang == "en" else "en"
+        alt = (f'\n<link rel="alternate" hreflang="{lang}" href="{canon}">'
+               f'<link rel="alternate" hreflang="{other}" href="{_url(ALT[slug])}">')
+    if lang == "es":
+        nav = ('<a href="calendario-2027-para-imprimir.html">Calendario 2027</a><a href="reto-52-semanas.html">Reto 52 semanas</a>'
+               '<a href="reto-100-sobres.html">Reto 100 sobres</a><a href="./">English</a>')
+        foot = (f'© 2026 {SITE} · Herramientas gratis para organizar tu tiempo y tu dinero. No es asesoría financiera.<br>'
+                f'Tienda: <a href="{SHOP["etsy_shop"]}" rel="noopener">MusaFiore en Etsy</a>')
+    else:
+        nav = ('<a href="printable-calendar-2027.html">2027 Calendar</a><a href="budget-calculator.html">Budget</a>'
+               '<a href="debt-payoff-calculator.html">Debt</a><a href="savings-goal-calculator.html">Savings</a><a href="./#shop">Shop</a>')
+        foot = (f'© 2026 {SITE} · Free tools for planning your time and money. Calculators are for educational purposes and are not financial advice.<br>'
+                f'Shop MusaFiore: <a href="{SHOP['etsy_shop']}" rel="noopener">planners &amp; printables on Etsy</a> · <a href="{SHOP['redbubble']}" rel="noopener">t-shirts, stickers &amp; more on Redbubble</a>'
+                ' · <a href="calendario-2027-para-imprimir.html" hreflang="es">En español</a>')
     html = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}">{alt}
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><a class="logo" href="./">{SITE}</a><nav><a href="printable-calendar-2027.html">2027 Calendar</a><a href="budget-calculator.html">Budget</a><a href="debt-payoff-calculator.html">Debt</a><a href="savings-goal-calculator.html">Savings</a><a href="./#shop">Shop</a></nav></header>
+<header><a class="logo" href="./">{SITE}</a><nav>{nav}</nav></header>
 <main>{body}</main>
-<footer>© 2026 {SITE} · Free tools for planning your time and money. Calculators are for educational purposes and are not financial advice.<br>Shop MusaFiore: <a href="{SHOP['etsy_shop']}" rel="noopener">planners &amp; printables on Etsy</a> · <a href="{SHOP['redbubble']}" rel="noopener">t-shirts, stickers &amp; more on Redbubble</a></footer>
+<footer>{foot}</footer>
 </body></html>"""
     with open(os.path.join(OUT, slug + ".html"), "w") as f:
         f.write(html)
@@ -257,6 +285,80 @@ $('pick').addEventListener('click',()=>{const free=[];for(let i=1;i<=100;i++)if(
 $('msg').textContent=free.length?`Today: envelope #${free[Math.floor(Math.random()*free.length)]}`:'All 100 envelopes are full. Congratulations!'});
 $('reset').addEventListener('click',()=>{if(confirm('Clear all envelopes?')){on=[];save();render()}});render();
 </script>""" + promo("savings")))
+
+
+# ---------- Spanish pages (idea I10) ----------
+def promo_es():
+    if SHOP["agenda_es_kdp"]:
+        cta = f'<a class="btn" href="{SHOP["agenda_es_kdp"]}" rel="noopener">Ver la agenda en Amazon</a>'
+    else:
+        cta = '<p style="font-size:14px;color:var(--muted);margin:0">Muy pronto en Amazon (EE. UU., México y España).</p>'
+    return ('<div class="card promo"><h3 style="margin-top:0">Agenda 2027 en español, impresa</h3>'
+            '<p>La Agenda 2027 de MusaFiore tiene 100 páginas en tamaño carta: metas del año, finanzas, 12 calendarios '
+            'mensuales, plan y presupuesto de cada mes, registro de hábitos y 53 páginas semanales. Semana de lunes a domingo.</p>'
+            f'{cta}</div>')
+
+
+ES_FMT = "const f=v=>'$'+Math.round(v).toLocaleString('es-MX');"
+
+PAGES.append(page("calendario-2027-para-imprimir", "Calendario 2027 para imprimir gratis (PDF) | " + SITE,
+    "Descarga gratis el calendario 2027 en PDF para imprimir: año completo y los 12 meses, semana de lunes a domingo, en español. Versión en color y en blanco y negro.",
+    """<h1>Calendario 2027 para imprimir</h1><p class="lead">Un calendario 2027 limpio y minimalista, en español, para imprimir en casa. 13 páginas: el año de un vistazo y una página grande para cada mes.</p>
+<div class="card"><h3 style="margin-top:0">Descarga gratis (PDF, tamaño carta; también imprime en A4)</h3>
+<a class="btn" href="downloads/calendario-2027-verde.pdf" download>Versión verde salvia</a>
+<a class="btn alt" href="downloads/calendario-2027-gris.pdf" download>Versión gris (ahorra tinta)</a>
+<p style="font-size:14px;color:var(--muted)">Gratis para uso personal. La semana empieza el lunes. Fines de semana sombreados y número de semana en cada fila.</p></div>
+<h2>Qué incluye</h2><ul><li>2027 de un vistazo en una sola página</li><li>12 calendarios mensuales con cuadros grandes para escribir</li><li>Espacio de notas y prioridades en cada mes</li></ul>
+<h2>Cómo imprimirlo</h2><p>Abre el PDF y elige <strong>Tamaño real</strong> (o "Ajustar a la página" si usas papel A4). Puedes imprimir solo los meses que necesites.</p>
+<h2>Más herramientas gratis</h2><p><a href="reto-52-semanas.html">Reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">Reto de los 100 sobres</a></p>""" + promo_es(), lang="es"))
+
+PAGES.append(page("reto-52-semanas", "Reto de ahorro 52 semanas 2027: tabla interactiva gratis | " + SITE,
+    "Reto de ahorro de 52 semanas 2027 con fechas reales: elige el monto (1, 5, 10, 20, 50 o 100), marca cada semana y mira cuánto llevas ahorrado. Gratis.",
+    TRACKER_CSS + """<h1>Reto de ahorro de 52 semanas 2027</h1><p class="lead">Cada semana ahorras un poco más: la semana 1 ahorras 1 vez el monto base, la semana 2 lo ahorras 2 veces, y así hasta la semana 52. Con base 10 terminas el año con <strong>$13,780</strong>. Tu avance se guarda en este navegador.</p>
+<div class="card noprint"><div class="row"><div><label for="b">Monto base</label><select id="b"><option>1</option><option>5</option><option selected>10</option><option>20</option><option>50</option><option>100</option></select></div>
+<div><label for="o">Orden</label><select id="o"><option value="n">Normal (de menos a más)</option><option value="r">Inverso (de más a menos)</option></select></div></div>
+<div class="stats"><p>Ahorrado: <span id="saved" class="result"></span></p><p>Meta: <strong id="goal"></strong></p><p>Semanas: <strong id="done"></strong>/52</p></div>
+<button class="btn" onclick="window.print()" type="button">Imprimir tabla</button> <button class="btn alt" id="reset" type="button">Reiniciar</button></div>
+<div class="card"><table class="wk"><thead><tr><th></th><th>Semana</th><th>Inicio</th><th>Depósito</th><th>Total</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>Cómo funciona el reto de 52 semanas</h2><ul><li>Cada semana depositas el número de la semana multiplicado por el monto base.</li><li>El orden <strong>inverso</strong> empieza con el depósito más grande, cuando la motivación de año nuevo está alta, y se hace más fácil antes de fin de año.</li><li>Guarda el dinero en una cuenta de ahorro aparte para no gastarlo.</li></ul>
+<script>
+const $=id=>document.getElementById(id);""" + ES_FMT + """
+const start=new Date(2027,0,4),K='mf52es';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+const key=()=>$('b').value+$('o').value;
+function render(){const base=+$('b').value,rev=$('o').value==='r',done=st[key()]||[];let tot=0,saved=0,rows='';
+for(let w=1;w<=52;w++){const amt=(rev?53-w:w)*base;tot+=amt;const d=new Date(start);d.setDate(d.getDate()+7*(w-1));const on=done.includes(w);if(on)saved+=amt;
+rows+=`<tr class="${on?'done':''}"><td><input type="checkbox" data-w="${w}" ${on?'checked':''} aria-label="Semana ${w} lista"></td><td>${w}</td><td>${d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</td><td>${f(amt)}</td><td>${f(tot)}</td></tr>`}
+$('tb').innerHTML=rows;$('saved').textContent=f(saved);$('goal').textContent=f(tot);$('done').textContent=done.length}
+$('tb').addEventListener('change',e=>{const w=+e.target.dataset.w,k=key(),a=st[k]||[];st[k]=e.target.checked?[...a,w]:a.filter(x=>x!==w);save();render()});
+['b','o'].forEach(id=>$(id).addEventListener('change',()=>{try{localStorage.setItem(K+'v',$('b').value+'|'+$('o').value)}catch(e){}render()}));
+$('reset').addEventListener('click',()=>{if(confirm('¿Borrar todas las semanas marcadas?')){st[key()]=[];save();render()}});
+try{const sv=(localStorage.getItem(K+'v')||'').split('|');if(sv.length===2){$('b').value=sv[0];$('o').value=sv[1]}}catch(e){}render();
+</script>""" + promo_es(), lang="es"))
+
+PAGES.append(page("reto-100-sobres", "Reto de los 100 sobres: tabla interactiva gratis | " + SITE,
+    "Reto de ahorro de los 100 sobres: marca cada sobre al llenarlo, elige uno al azar para hoy y mira tu total. Con base 1 ahorras 5,050; con base 10, 50,500.",
+    TRACKER_CSS + """<h1>Reto de los 100 sobres</h1><p class="lead">Numera 100 sobres del 1 al 100. Cada día (o cada pocos días) llenas un sobre con su número multiplicado por el monto base, en el orden que quieras. Con base 1 ahorras <strong>$5,050</strong>; con base 10, <strong>$50,500</strong>. Tu avance se guarda en este navegador.</p>
+<div class="card noprint"><label for="b">Monto base</label><select id="b"><option>1</option><option>5</option><option>10</option><option>20</option></select>
+<div class="stats"><p>Ahorrado: <span id="saved" class="result"></span></p><p>Falta: <strong id="left"></strong></p><p>Sobres: <strong id="cnt"></strong>/100</p></div>
+<button class="btn" id="pick" type="button">Elegir un sobre al azar</button> <button class="btn alt" onclick="window.print()" type="button">Imprimir</button> <button class="btn alt" id="reset" type="button">Reiniciar</button>
+<p id="msg" style="font-weight:600;min-height:1.5em"></p></div>
+<div class="card"><div class="env" id="grid"></div></div>
+<h2>Consejos para el reto de los 100 sobres</h2><ul><li>Un sobre al día toma 100 días; dos por semana, cerca de un año.</li><li>Las semanas difíciles, elige números chicos; el día de pago, los grandes.</li><li>¿Prefieres lo digital? Transfiere el monto a tu cuenta de ahorro y marca el sobre aquí.</li></ul>
+<script>
+const $=id=>document.getElementById(id);""" + ES_FMT + """
+const K='mf100es';let on=[];try{on=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+try{const b=localStorage.getItem(K+'b');if(b)$('b').value=b}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(on));localStorage.setItem(K+'b',$('b').value)}catch(e){}}
+function render(){const b=+$('b').value;let h='';for(let i=1;i<=100;i++)h+=`<button type="button" data-n="${i}" class="${on.includes(i)?'on':''}" aria-pressed="${on.includes(i)}">${i}</button>`;
+$('grid').innerHTML=h;const s=on.reduce((a,c)=>a+c,0)*b;$('saved').textContent=f(s);$('left').textContent=f(5050*b-s);$('cnt').textContent=on.length}
+$('grid').addEventListener('click',e=>{const n=+e.target.dataset.n;if(!n)return;on=on.includes(n)?on.filter(x=>x!==n):[...on,n];save();render()});
+$('b').addEventListener('change',()=>{save();render()});
+$('pick').addEventListener('click',()=>{const free=[];for(let i=1;i<=100;i++)if(!on.includes(i))free.push(i);
+if(!free.length){$('msg').textContent='¡Llenaste los 100 sobres! Felicitaciones.';return}const n=free[Math.floor(Math.random()*free.length)];
+$('msg').textContent=`Hoy: sobre n.º ${n} (${f(n*+$('b').value)})`});
+$('reset').addEventListener('click',()=>{if(confirm('¿Borrar todos los sobres?')){on=[];save();render()}});render();
+</script>""" + promo_es(), lang="es"))
 
 
 # ---------- monthly calendar pages (SEO: "<month> 2027 calendar") ----------

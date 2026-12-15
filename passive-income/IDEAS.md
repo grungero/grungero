@@ -14,7 +14,7 @@ Puntaje = demanda × rapidez hasta el primer ingreso × pasividad ÷ esfuerzo (1
 | I7 | **Calendario 2028 + planner 2028** | Etsy/KDP/sitio | agendado para jul-2027 | Las búsquedas de planners del año siguiente empiezan en agosto. | Se mide cuando llegue la temporada. |
 | I8 | **Patrones vectoriales sin costuras** | Adobe Stock / Creative Market | backlog | Licencias recurrentes. Adobe exige marcar el contenido generado con IA. | Aceptación de ≥10 archivos; descargas a 90 días. |
 | I9 | **Tienda de pantalones (musafiore.cl)** | Chile | idea del usuario, fuera del alcance pasivo | Es un producto físico. Puedo ayudar con la web y las fichas cuando el usuario lo pida. | Lo define el usuario. |
-| I10 | **Versión en español de musafiore.com** ("calendario 2027 para imprimir", "reto de ahorro 52 semanas") que enlace a la agenda KDP en español | Google (tráfico hispano) | backlog | Menos competencia SEO que en inglés; reutiliza las páginas y PDFs existentes. | Impresiones en Google Search Console a 60 días (requiere verificar el dominio). |
+| I10 | **Versión en español de musafiore.com** ("calendario 2027 para imprimir", "reto de ahorro 52 semanas") que enlace a la agenda KDP en español | Google (tráfico hispano) | EN PRUEBA (3 páginas publicadas 15-dic) | Menos competencia SEO que en inglés; reutiliza las páginas y PDFs existentes. | Impresiones en Google Search Console a 60 días (requiere verificar el dominio). |
 
 ## Descartadas
 (ninguna todavía)

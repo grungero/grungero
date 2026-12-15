@@ -96,3 +96,14 @@
 - Probado en Playwright a 390px: 0 errores de JS y sin desbordamiento. Totales correctos ($1,378, $13,780, $5,050), la versión reversa empieza en $52 y el progreso persiste al recargar.
 - Kit Pinterest ampliado a 28 pines (2 nuevos para estas páginas), del 16 al 29 de diciembre.
 - IDEAS: nueva I10, versión en español del sitio.
+
+## Ciclo 19 — 2026-12-15 10:30 UTC
+- Idea I10, la versión en español de musafiore.com. Es trabajo autónomo y prepara tráfico para la agenda KDP en español.
+- `tools/calendar_es.py` (reutiliza la clase Agenda) genera el calendario 2027 gratis en español: 13 páginas, en verde y gris, con fuentes incrustadas. Va en `docs/downloads/calendario-2027-*.pdf`.
+- `site.py`: `page()` acepta `lang` con nav y footer en español, y enlaces `hreflang` en ambos sentidos vía `ALT`. El footer en inglés enlaza a "En español". 3 páginas nuevas:
+  - `calendario-2027-para-imprimir`
+  - `reto-52-semanas`: bases 1/5/10/20/50/100, orden normal o inverso, fechas en español.
+  - `reto-100-sobres`: base 1/5/10/20 y sobre al azar con su monto.
+- `promo_es()` muestra el botón de Amazon cuando se llene `SHOP["agenda_es_kdp"]`; mientras tanto, dice "Muy pronto en Amazon". Sitemap: 22 páginas.
+- Probado en Playwright a 390px: 0 errores y sin desbordamiento. Las metas dan $13,780 (base 10) y $137,800 (base 100); la versión inversa empieza en $5,200; el progreso persiste y los PDF responden 200. Números en formato es-MX (coma de miles), coherente entre el texto y el JS.
+- Pinterest: 3 pines en español (tablero "Organización y ahorro 2027") con capturas de las páginas en español. El kit sube a 31 pines, del 16 al 31 de diciembre.
