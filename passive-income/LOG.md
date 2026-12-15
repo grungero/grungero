@@ -138,3 +138,8 @@
 ## Ciclo 24 — 2026-12-15 15:30 UTC
 - Sin acciones del usuario. Mejoré el kit de Pinterest sin pedirle nada: 4 pines nuevos para los recursos gratis (registro de hábitos y hoja de presupuesto, en inglés y en español). Ahora son 35 pines.
 - Moví el inicio al 17-dic para darle un día más de margen al usuario. La programación llega al 3-ene, en plena temporada de enero.
+
+## Ciclo 25 — 2026-12-15 16:30 UTC
+- Sin acciones del usuario (unas 11 horas). Ciclo de control de calidad, sin contenido nuevo:
+  - Revisé las 39 páginas del sitio: 0 enlaces internos rotos, 0 títulos o descripciones duplicados, todos los hreflang con su par, sitemap completo y sin URLs faltantes.
+  - El CSV de Pinterest (35 filas) tiene todas sus imágenes y enlaces internos presentes, y ningún título pasa de 100 caracteres.
