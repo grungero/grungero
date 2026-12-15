@@ -203,6 +203,26 @@ def specs(tmp):
         "Empieza gratis", site + "reto-100-sobres.html", "es", "Reto de los 100 sobres (tabla interactiva gratis)",
         "Reto de ahorro de los 100 sobres: marca cada sobre al llenarlo y elige uno al azar para hoy. Gratis, sin registro.",
         "reto 100 sobres, reto de ahorro, ahorro")
+    hab_en = calendar_image(tmp, "2027-habit-tracker.pdf", 1)
+    hab_es = calendar_image(tmp, "registro-de-habitos-2027.pdf", 1)
+    bud_en = calendar_image(tmp, "monthly-budget-worksheet.pdf", 1)
+    bud_es = calendar_image(tmp, "presupuesto-mensual-para-imprimir.pdf", 1)
+    add(hab_en, "Free printable", "Free 2027 habit tracker (12 months)", "Download free", site + "habit-tracker-2027.html",
+        "plan", "Free Printable Habit Tracker 2027 (PDF)",
+        "Free printable 2027 habit tracker: 12 monthly pages, 15 habits x 31 days, mood and monthly wins. "
+        "Clean minimalist PDF from MusaFiore.", "habit tracker, habit tracker 2027, free printable")
+    add(bud_en, "Free printable", "Free monthly budget worksheet", "Download free", site + "monthly-budget-worksheet.html",
+        "money", "Free Printable Monthly Budget Worksheet (PDF)",
+        "Free printable monthly budget worksheet: budget vs actual for 19 categories, expense tracker and monthly "
+        "review with no-spend days. Undated, reuse every month.", "budget worksheet, monthly budget, budget printable")
+    add(hab_es, "Gratis para imprimir", "Registro de hábitos 2027 gratis", "Descargar gratis",
+        site + "registro-de-habitos-2027.html", "es", "Registro de hábitos 2027 para imprimir gratis (PDF)",
+        "Registro de hábitos 2027 gratis: 12 páginas mensuales, 15 hábitos por 31 días, con ánimo y logros del mes.",
+        "registro de hábitos, habit tracker en español, hábitos 2027")
+    add(bud_es, "Gratis para imprimir", "Plantilla de presupuesto mensual gratis", "Descargar gratis",
+        site + "presupuesto-mensual-para-imprimir.html", "es", "Plantilla de presupuesto mensual para imprimir (PDF)",
+        "Plantilla de presupuesto mensual gratis: presupuesto vs. real, registro de gastos y revisión del mes. "
+        "PDF sin fecha para usar cada mes.", "presupuesto mensual, plantilla de presupuesto, finanzas personales")
     return P
 
 

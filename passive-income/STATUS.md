@@ -27,13 +27,13 @@
 | 8 | Sitio musafiore.com (38 páginas: 12 meses en inglés y 12 en español con feriados, registro de hábitos 2027 y hoja de presupuesto mensual gratis EN/ES, 3 calculadoras, 2 trackers de retos de ahorro en ambos idiomas, calendarios PDF, hreflang, sección Shop) | PUBLICADO | GitHub Pages |
 | 9 | 2027 Savings Challenge Pack (12 pág., 2 colores). Idea I1 EN PRUEBA | PUBLICADO (Etsy 4640620124, en el Shop de musafiore.com) | Etsy |
 | 11 | 73 Boho Digital Planner Stickers (PDF sticker book + 73 PNG). Idea I3 EN PRUEBA | LISTO para subir | Etsy |
-| 12 | Kit Pinterest: 31 pines (3 en español) + CSV de carga masiva programado (16–31 dic). Idea I4 EN PRUEBA | LISTO para subir (imágenes ya en musafiore.com/pins) | Pinterest |
+| 12 | Kit Pinterest: 35 pines (5 en español) + CSV de carga masiva programado (17 dic – 3 ene). Idea I4 EN PRUEBA | LISTO para subir (imágenes ya en musafiore.com/pins) | Pinterest |
 | 10 | KDP: Agenda 2027 en español, paperback 8.5x11, 100 pág. Idea I2 EN PRUEBA | LISTO para subir | Amazon KDP (.com/.mx/.es) |
 
 ## ⏸ PENDIENTE DEL USUARIO
 1. Subir la agenda en español (#10) a KDP siguiendo `products/kdp-agenda-es-2027/KDP-UPLOAD.md` (≈15 min).
 2. Subir los stickers (#11) a Etsy siguiendo `products/stickers-boho/LISTING.md` (≈10 min). Sería la 7.ª ficha: superas el tope de 6 que propuse en noviembre, pero la publicación cuesta solo USD 0.20 y los stickers digitales se buscan sobre todo en Etsy.
-3. Pinterest: crear una cuenta Business y subir `products/pinterest/pinterest-bulk-upload.csv` siguiendo `products/pinterest/PINTEREST.md` (≈10 min). Idealmente antes del 16-dic; si no, pedirme un CSV con fechas nuevas.
+3. Pinterest: crear una cuenta Business y subir `products/pinterest/pinterest-bulk-upload.csv` siguiendo `products/pinterest/PINTEREST.md` (≈10 min). Idealmente antes del 17-dic; si no, pedirme un CSV con fechas nuevas.
 4. Cuando KDP apruebe los libros #5, #6 y #10: enviarme los enlaces de Amazon para ponerlos en musafiore.com.
 
 ## Plan de diversificación (acordado 2026-11-18: no depender solo de Etsy)

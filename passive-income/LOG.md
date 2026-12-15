@@ -134,3 +134,7 @@
 - `tools/budget_free.py` toma esas páginas del libro de presupuesto (BudgetBook) y las recorta con pypdf. En español combina BudgetBook con Agenda y agrega unas 35 traducciones.
 - 2 páginas nuevas enlazadas por hreflang: `monthly-budget-worksheet` (promo de la planilla de presupuesto en Etsy) y `presupuesto-mensual-para-imprimir` (promo de la agenda). Enlazadas desde el índice y desde los meses en español. El sitio pasa a 38 páginas.
 - Playwright: 0 errores y todos los enlaces y PDF responden 200. Fuentes incrustadas en los PDF.
+
+## Ciclo 24 — 2026-12-15 15:30 UTC
+- Sin acciones del usuario. Mejoré el kit de Pinterest sin pedirle nada: 4 pines nuevos para los recursos gratis (registro de hábitos y hoja de presupuesto, en inglés y en español). Ahora son 35 pines.
+- Moví el inicio al 17-dic para darle un día más de margen al usuario. La programación llega al 3-ene, en plena temporada de enero.
