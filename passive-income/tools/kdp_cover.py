@@ -41,6 +41,16 @@ BOOKS = {
                "12 monthly budget pages", "48 expense tracker pages (4 per month)",
                "12 monthly reviews with no-spend challenge", "4 savings goal charts & sinking funds",
                "Debt payoff trackers and notes"]),
+    "agenda_es": dict(
+        sub="Agenda Semanal y Mensual", tag="METAS  ·  PRESUPUESTO  ·  HÁBITOS  ·  SEMANA A SEMANA",
+        foot="8.5 x 11 in  ·  28 dic 2026 – 2 ene 2028  ·  Semana de lunes a domingo",
+        spine="AGENDA 2027", head="Planifica tu mejor año.", inside="EN SU INTERIOR",
+        blurb=["Una agenda limpia y minimalista con todo lo que necesitas",
+               "para cumplir tus metas, ordenar tu dinero y crear hábitos."],
+        items=["2027 de un vistazo y metas del año", "Finanzas del año",
+               "12 calendarios mensuales (inicio en lunes)", "12 páginas de plan y presupuesto",
+               "12 registros de hábitos con ánimo y logros", "53 páginas semanales",
+               "Páginas de notas punteadas"]),
 }
 IN = 72
 TRIM_W, TRIM_H, BLEED = 8.5 * IN, 11 * IN, 0.125 * IN
@@ -105,7 +115,7 @@ def build(out, pages, theme="sage", book="planner"):
     y -= 16
     c.setFont("BodyB", 13)
     c.setFillColor(acc)
-    c.drawString(bx, y, "INSIDE YOU'LL FIND")
+    c.drawString(bx, y, b.get("inside", "INSIDE YOU'LL FIND"))
     y -= 24
     c.setFillColor(ink)
     c.setFont("Body", 13)

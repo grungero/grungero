@@ -68,3 +68,9 @@
 - Reactivé el ciclo horario con un prompt actualizado (ideas nuevas + `IDEAS.md`).
 - Creé `IDEAS.md`: backlog de 9 ideas con métrica, plazo y criterio para descartarlas.
 - Idea I1: pack de retos de ahorro 2027 (`tools/savings2027.py`), 12 páginas en 2 colores, totales verificados, más 4 imágenes de ficha y `LISTING.md`.
+
+## Ciclo 15 — 2026-12-15 06:30 UTC
+- Idea I2: Agenda 2027 en español para KDP. `tools/agenda_es.py` reutiliza el motor del planner con una capa que traduce todo el texto (meses, días, semanas "S1…S53", fechas "4 ene – 10 ene 2027" y marcadores). Un detector de texto sin traducir y de desbordes reportó 0 y 0.
+- Interior de 100 páginas con fuentes incrustadas y portada completa (rosa, lomo de 0.2252 in, 17.475 x 11.25 in). Añadí el libro `agenda_es` a `kdp_cover.py`; la portada del libro de presupuesto no cambió.
+- Guía `products/kdp-agenda-es-2027/KDP-UPLOAD.md` en español, con subtítulo corto, 7 keywords, precio USD 10.99 (≈USD 4.40 por venta) y la métrica de la prueba.
+- STATUS.md puesto al día (ya figura lo publicado en Etsy, Redbubble y el sitio).
