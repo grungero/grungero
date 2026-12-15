@@ -75,3 +75,8 @@
 - Guía `products/kdp-agenda-es-2027/KDP-UPLOAD.md` en español, con subtítulo corto, 7 keywords, precio USD 10.99 (≈USD 4.40 por venta) y la métrica de la prueba.
 - STATUS.md puesto al día (ya figura lo publicado en Etsy, Redbubble y el sitio).
 - Integré un commit remoto que añade el pack de ahorro (#9) publicado en Etsy (4640620124) a la sección Shop del sitio. Regenerar desde site.py no produjo cambios. La prueba de I1 ya está en marcha.
+
+## Ciclo 16 — 2026-12-15 07:30 UTC
+- Idea I3: stickers digitales boho para GoodNotes. `tools/stickers.py` genera 73 stickers PNG transparentes con borde blanco tipo troquel, reutilizando las formas de `wallart.py`: 24 formas boho, 20 etiquetas funcionales, 7 días, 12 meses, 3 checklists, 3 notas y 4 cintas washi.
+- Libro de stickers en PDF de 4 páginas (cada grupo se escala para ocupar una página), ZIP con los PNG, imagen principal de 2000x1600 y 2 imágenes de detalle. `products/stickers-boho/LISTING.md` lleva precio USD 3.49, 13 tags y la métrica (≥2 ventas en 30 días).
+- Bug corregido: el filtro de PIL con tamaño 1 hacía fallar el proceso (las cintas washi no llevan borde).

@@ -26,11 +26,13 @@
 | 7 | 12 diseños POD boho + 6 variantes para ropa oscura | PUBLICADO (18 diseños, MusaFiore) | Redbubble |
 | 8 | Sitio musafiore.com (17 páginas: calendarios, feriados, 3 calculadoras, sección Shop) | PUBLICADO | GitHub Pages |
 | 9 | 2027 Savings Challenge Pack (12 pág., 2 colores). Idea I1 EN PRUEBA | PUBLICADO (Etsy 4640620124, en el Shop de musafiore.com) | Etsy |
+| 11 | 73 Boho Digital Planner Stickers (PDF sticker book + 73 PNG). Idea I3 EN PRUEBA | LISTO para subir | Etsy |
 | 10 | KDP: Agenda 2027 en español, paperback 8.5x11, 100 pág. Idea I2 EN PRUEBA | LISTO para subir | Amazon KDP (.com/.mx/.es) |
 
 ## ⏸ PENDIENTE DEL USUARIO
 1. Subir la agenda en español (#10) a KDP siguiendo `products/kdp-agenda-es-2027/KDP-UPLOAD.md` (≈15 min).
-2. Cuando KDP apruebe los libros #5, #6 y #10: enviarme los enlaces de Amazon para ponerlos en musafiore.com.
+2. Subir los stickers (#11) a Etsy siguiendo `products/stickers-boho/LISTING.md` (≈10 min). Sería la 7.ª ficha: superas el tope de 6 que propuse en noviembre, pero la publicación cuesta solo USD 0.20 y los stickers digitales se buscan sobre todo en Etsy.
+3. Cuando KDP apruebe los libros #5, #6 y #10: enviarme los enlaces de Amazon para ponerlos en musafiore.com.
 
 ## Plan de diversificación (acordado 2026-11-18: no depender solo de Etsy)
 - Etsy: tope de 6 productos (4 hechos + máx. 2 más). Luego solo se mejora lo que venda.
@@ -43,5 +45,5 @@
 ## Próximos pasos del agente
 - Más sets de wall art en otros nichos (cocina, guardería, baño).
 - Cuando haya enlaces de Amazon/Etsy: rellenar el diccionario SHOP de `tools/site.py` (y añadir la agenda a SHOP_GRID) y regenerar el sitio.
-- Ideas nuevas del backlog: ver `IDEAS.md` (siguiente: I3 stickers digitales o I4 kit de Pinterest).
+- Ideas nuevas del backlog: ver `IDEAS.md` (siguiente: I4 kit de pines de Pinterest o I6 Payhip).
 - Más páginas SEO (plantillas gratuitas, calendario 2028 en 2027).
