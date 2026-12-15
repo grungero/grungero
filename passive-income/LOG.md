@@ -148,3 +148,4 @@
 - Sin acciones del usuario (unas 12 horas). No hice trabajo nuevo: todo lo de alto impacto depende de sus 3 subidas. Envié un correo de una línea.
 - Ciclo 27 (18:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
 - Ciclo 28 (19:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
+- Ciclo 29 (20:30 UTC): sin acciones del usuario ni trabajo nuevo. Correo de una línea.
