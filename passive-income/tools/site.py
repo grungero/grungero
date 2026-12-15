@@ -325,6 +325,7 @@ PAGES.append(page("calendario-2027-para-imprimir", "Calendario 2027 para imprimi
 <a class="btn alt" href="downloads/calendario-2027-gris.pdf" download>Versión gris (ahorra tinta)</a>
 <p style="font-size:14px;color:var(--muted)">Gratis para uso personal. La semana empieza el lunes. Fines de semana sombreados y número de semana en cada fila.</p></div>
 <h2>Qué incluye</h2><ul><li>2027 de un vistazo en una sola página</li><li>12 calendarios mensuales con cuadros grandes para escribir</li><li>Espacio de notas y prioridades en cada mes</li></ul>
+<h2>Meses sueltos</h2><p>""" + " · ".join(f'<a href="calendario-{n.lower()}-2027.html">{n} 2027</a>' for n in ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]) + """</p>
 <h2>Cómo imprimirlo</h2><p>Abre el PDF y elige <strong>Tamaño real</strong> (o "Ajustar a la página" si usas papel A4). Puedes imprimir solo los meses que necesites.</p>
 <h2>Más herramientas gratis</h2><p><a href="reto-52-semanas.html">Reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">Reto de los 100 sobres</a></p>""" + promo_es(), lang="es"))
 
@@ -421,7 +422,8 @@ HOLIDAYS = {
 MONTH_NAMES = list(_cal.month_name)[1:]
 MONTH_CSS = """<style>.cal{table-layout:fixed}.cal th{text-align:center;color:var(--muted);font-size:13px}.cal td{height:64px;vertical-align:top;border:1px solid var(--line);font-weight:600;padding:6px}
 .cal td.h{background:color-mix(in srgb,var(--acc2) 18%,transparent)}.cal small{display:block;overflow-wrap:anywhere;font-weight:400;font-size:11px;line-height:1.2;color:var(--acc2)}
-.months{display:flex;flex-wrap:wrap;gap:8px}.months a{padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px}</style>"""
+.months{display:flex;flex-wrap:wrap;gap:8px}.months a{padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px}
+@media (max-width:520px){.cal small{display:none}.cal td{height:52px}}</style>"""
 
 
 def month_page(m):
@@ -454,6 +456,73 @@ def month_page(m):
                 f"Free printable {name} 2027 calendar with US holidays. Download a clean PDF (US Letter, prints on A4) or view the {name} 2027 calendar online.",
                 body)
 
+
+# ---------- Spanish monthly pages (SEO: "calendario <mes> 2027") ----------
+MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre",
+         "Octubre", "Noviembre", "Diciembre"]
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+_E = _easter(Y)
+FERIADOS = {}  # date -> list of "name (countries)"
+for _d, _n in [
+    (_dt.date(Y, 1, 1), "Año Nuevo"), (_dt.date(Y, 1, 6), "Día de Reyes"),
+    (_nth(Y, 2, 0, 1), "Día de la Constitución (MX)"), (_dt.date(Y, 2, 14), "San Valentín"),
+    (_nth(Y, 3, 0, 3), "Natalicio de Benito Juárez (MX)"),
+    (_E - _dt.timedelta(days=3), "Jueves Santo"), (_E - _dt.timedelta(days=2), "Viernes Santo"),
+    (_E, "Domingo de Pascua"), (_dt.date(Y, 5, 1), "Día del Trabajo"),
+    (_nth(Y, 5, 6, 1), "Día de la Madre (ES)"), (_dt.date(Y, 5, 10), "Día de las Madres (MX)"),
+    (_nth(Y, 5, 6, 2), "Día de la Madre (CL, EE. UU.)"), (_dt.date(Y, 5, 21), "Día de las Glorias Navales (CL)"),
+    (_dt.date(Y, 7, 16), "Virgen del Carmen (CL)"), (_dt.date(Y, 8, 15), "Asunción de la Virgen (ES, CL)"),
+    (_dt.date(Y, 9, 16), "Día de la Independencia (MX)"), (_dt.date(Y, 9, 18), "Fiestas Patrias (CL)"),
+    (_dt.date(Y, 9, 19), "Día de las Glorias del Ejército (CL)"), (_dt.date(Y, 10, 12), "Fiesta Nacional (ES)"),
+    (_dt.date(Y, 11, 1), "Todos los Santos (ES, CL)"), (_dt.date(Y, 11, 2), "Día de Muertos (MX)"),
+    (_nth(Y, 11, 0, 3), "Día de la Revolución (MX)"), (_dt.date(Y, 12, 6), "Día de la Constitución (ES)"),
+    (_dt.date(Y, 12, 8), "Inmaculada Concepción (ES, CL)"), (_dt.date(Y, 12, 12), "Virgen de Guadalupe (MX)"),
+    (_dt.date(Y, 12, 24), "Nochebuena"), (_dt.date(Y, 12, 25), "Navidad"), (_dt.date(Y, 12, 31), "Nochevieja"),
+]:
+    FERIADOS.setdefault(_d, []).append(_n)
+
+
+def mes_page(m):
+    name = MESES[m - 1]
+    low = name.lower()
+    rows = []
+    for week in _cal.Calendar(firstweekday=0).monthdayscalendar(Y, m):
+        cells = []
+        for d in week:
+            if not d:
+                cells.append("<td></td>")
+                continue
+            h = FERIADOS.get(_dt.date(Y, m, d))
+            cells.append(f'<td class="h">{d}<small>{h[0]}</small></td>' if h else f"<td>{d}</td>")
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    fer = [f"<li><strong>{DIAS[d.weekday()].capitalize()} {d.day} de {low}</strong>: {', '.join(n)}</li>"
+           for d, n in sorted(FERIADOS.items()) if d.month == m]
+    fer_html = (f"<h2>Feriados y fechas especiales de {low} 2027</h2><ul>" + "".join(fer) + "</ul>"
+                '<p style="font-size:14px;color:var(--muted)">MX: México · ES: España · CL: Chile. Sin indicación: '
+                'se celebra en la mayoría de los países hispanohablantes. Confirma los feriados oficiales de tu país.</p>') if fer else ""
+    prev_m, next_m = MESES[(m - 2) % 12], MESES[m % 12]
+    nav = '<div class="months">' + "".join(
+        f'<a href="calendario-{n.lower()}-2027.html">{n[:3]}</a>' for n in MESES) + "</div>"
+    first = DIAS[_dt.date(Y, m, 1).weekday()]
+    body = f"""{MONTH_CSS}<h1>Calendario {low} 2027</h1>
+<p class="lead">Calendario de {low} 2027 para imprimir gratis, con feriados y fechas especiales. Descarga el PDF o míralo aquí.</p>
+<div class="card"><a class="btn" href="downloads/calendario-{low}-2027.pdf" download>Descargar {name} 2027 en PDF</a>
+<a class="btn alt" href="calendario-2027-para-imprimir.html">Calendario 2027 completo</a></div>
+<table class="cal"><tr>{''.join(f'<th>{d}</th>' for d in ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'])}</tr>{''.join(rows)}</table>
+<p style="font-size:14px;color:var(--muted)">{name} 2027 tiene {_cal.monthrange(Y, m)[1]} días y empieza un {first}. El PDF tiene la semana de lunes a domingo y cuadros grandes para escribir.</p>
+{fer_html}<h2>Otros meses</h2>{nav}
+<p><a href="calendario-{prev_m.lower()}-2027.html">← {prev_m} 2027</a> · <a href="calendario-{next_m.lower()}-2027.html">{next_m} 2027 →</a></p>
+<p>Herramientas gratis: <a href="reto-52-semanas.html">reto de ahorro de 52 semanas</a> · <a href="reto-100-sobres.html">reto de los 100 sobres</a></p>""" + promo_es()
+    return page(f"calendario-{low}-2027", f"Calendario {low} 2027 para imprimir (PDF) con feriados | {SITE}",
+                f"Calendario de {low} 2027 para imprimir gratis en PDF, semana de lunes a domingo, con feriados de México, España y Chile.",
+                body, lang="es")
+
+
+for _m in range(1, 13):
+    ALT[f"{MONTH_NAMES[_m - 1].lower()}-2027-calendar"] = f"calendario-{MESES[_m - 1].lower()}-2027"
+    ALT[f"calendario-{MESES[_m - 1].lower()}-2027"] = f"{MONTH_NAMES[_m - 1].lower()}-2027-calendar"
+for _m in range(1, 13):
+    PAGES.append(mes_page(_m))
 
 for _m in range(1, 13):
     PAGES.append(month_page(_m))

@@ -115,3 +115,10 @@
   - favicon.svg.
   - `404.html` con `<base href>` (Pages la sirve en cualquier ruta) y noindex. Enlaza a las herramientas y al Shop.
 - Repetí las pruebas de Playwright de las páginas en inglés y en español: 0 errores.
+
+## Ciclo 21 — 2026-12-15 12:30 UTC
+- Sigue sin haber acciones del usuario. Trabajo autónomo de tráfico a largo plazo (I10): 12 páginas "calendario <mes> 2027" en español, cada una con su PDF (`calendar_es.py` ahora genera también `calendario-<mes>-2027.pdf`).
+- Las páginas tienen la semana de lunes a domingo y feriados de México, España y Chile, más fechas comunes, calculados por regla. Verifiqué Pascua (28-mar), Semana Santa y los lunes móviles de México (1-feb, 15-mar, 15-nov).
+- Cada mes en inglés queda enlazado con su par en español (hreflang en ambos sentidos), y la página del calendario completo en español enlaza los 12 meses. El sitio pasa a 34 páginas.
+- En celular (menos de 520px) el nombre del feriado se oculta dentro de la celda (queda el sombreado y la lista abajo), porque los nombres largos se cortaban. Aplica también a las páginas en inglés.
+- Playwright con los 12 meses: 0 errores, sin desbordamiento, todos los PDF y enlaces responden 200.

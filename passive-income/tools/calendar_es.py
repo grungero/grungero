@@ -18,6 +18,11 @@ class Calendario(Agenda):
         if self.page_no:  # undo the KDP gutter shift: centered pages for home printing
             self.c.translate(-(18 if self.page_no % 2 else 8) + 13, 0)
 
+    def build_month(self, m):
+        self.month_cal(m)
+        self.c.save()
+        return self.page_no
+
     def build(self):
         self.year()
         for m in range(1, 13):
@@ -26,8 +31,13 @@ class Calendario(Agenda):
         return self.page_no
 
 
+SLUGS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+         "octubre", "noviembre", "diciembre"]
+
 if __name__ == "__main__":
     out = sys.argv[1]
+    for m, name in enumerate(SLUGS, 1):
+        Calendario(os.path.join(out, f"calendario-{name}-2027.pdf"), "sage").build_month(m)
     for theme, name in (("sage", "verde"), ("mono", "gris")):
         p = os.path.join(out, f"calendario-2027-{name}.pdf")
         print(p, Calendario(p, theme).build(), "pages")
