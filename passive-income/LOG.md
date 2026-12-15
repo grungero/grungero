@@ -60,3 +60,11 @@
 
 ## Pausa — 2026-11-18 10:08 UTC
 - El usuario pidió pausar. Ciclo horario desactivado (trigger_01Dvqdq5rnyoRRXXequcdEaw, enabled=false). Se reanuda cuando el usuario lo indique.
+
+## Reanudación + ciclo 14 — 2026-12-15 05:30 UTC
+- Mensaje del usuario (vía otra sesión): continuar y además generar y probar ideas nuevas.
+- Contexto nuevo: Etsy publicado (tienda MusaFiore, 5 fichas); Redbubble con 18 diseños; los 2 libros de KDP republicados el 15-dic con subtítulos más cortos (en revisión); sitio en musafiore.com; registrado musafiore.cl (futura tienda de pantalones para Chile).
+- Sincronicé `tools/site.py` con el sitio publicado (MusaFiore, enlaces de Etsy y Redbubble, musafiore.com). La salida es idéntica byte a byte al sitio en vivo. Desde ahora el sitio solo se cambia vía `site.py`.
+- Reactivé el ciclo horario con un prompt actualizado (ideas nuevas + `IDEAS.md`).
+- Creé `IDEAS.md`: backlog de 9 ideas con métrica, plazo y criterio para descartarlas.
+- Idea I1: pack de retos de ahorro 2027 (`tools/savings2027.py`), 12 páginas en 2 colores, totales verificados, más 4 imágenes de ficha y `LISTING.md`.
