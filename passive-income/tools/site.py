@@ -20,6 +20,7 @@ SHOP = {
     "bundle_etsy": ETSY + "4637538123",
     "abstract_etsy": ETSY + "4637536943",
     "affirm_etsy": ETSY + "4637536732",
+    "savings_etsy": ETSY + "4640620124",
     "etsy_shop": "https://www.etsy.com/shop/MusaFiore",
     "redbubble": "https://www.redbubble.com/people/MusaFiore/shop",
 }
@@ -78,6 +79,7 @@ SHOP_GRID = [
     ("bundle_etsy", "Planner + Budget Bundle", "Both products together for less than buying them separately."),
     ("abstract_etsy", "Boho Abstract Wall Art", "Set of 6 prints: arches, rainbow, sun and hills. 5 print sizes."),
     ("affirm_etsy", "Boho Affirmation Prints", "Set of 6 positive quote prints. 5 print sizes."),
+    ("savings_etsy", "2027 Savings Challenges", "Printable pack: 52-week, 100 envelope, no-spend and savings trackers. 2 colors."),
     ("redbubble", "T-shirts, stickers &amp; more", "18 MusaFiore designs on clothing, stickers, mugs and posters at Redbubble."),
 ]
 
